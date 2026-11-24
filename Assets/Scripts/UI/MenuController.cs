@@ -1,28 +1,30 @@
 using UnityEngine;
 
 /// <summary>
-/// Switches between the top-level menu panels (Main menu, Lobby menu).
+/// Switches between the top-level menu panels (Main menu, Lobby menu, Room menu).
 /// </summary>
 public class MenuController : MonoBehaviour
 {
     [SerializeField] private GameObject mainMenu;
     [SerializeField] private GameObject lobbyMenu;
+    [SerializeField] private GameObject roomMenu;
 
     private void Awake()
     {
         ShowMainMenu();
     }
 
-    public void ShowMainMenu()
-    {
-        SetActive(mainMenu, true);
-        SetActive(lobbyMenu, false);
-    }
+    public void ShowMainMenu() => Show(mainMenu);
 
-    public void ShowLobbyMenu()
+    public void ShowLobbyMenu() => Show(lobbyMenu);
+
+    public void ShowRoomMenu() => Show(roomMenu);
+
+    private void Show(GameObject panel)
     {
-        SetActive(mainMenu, false);
-        SetActive(lobbyMenu, true);
+        SetActive(mainMenu, panel == mainMenu);
+        SetActive(lobbyMenu, panel == lobbyMenu);
+        SetActive(roomMenu, panel == roomMenu);
     }
 
     private static void SetActive(GameObject panel, bool active)

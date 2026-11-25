@@ -42,7 +42,8 @@ public class LobbyScreen : MonoBehaviour
         session.RoomsChanged += Refresh;
         net.ConnectionChanged += OnConnectionChanged;
         makeDialog.Close();
-        message = null;
+        // A notice when the server dropped this client from its room (A6), else nothing.
+        message = session.TakeNotice();
         if (net.IsConnected) session.RefreshRooms();
         Refresh();
     }

@@ -9,6 +9,7 @@ namespace Fps.Net
     /// <summary>
     /// Client-side lobby and room state on top of <see cref="NetClient"/> (tasks C3, C4).
     /// Keeps the lobby list and the current room in sync with replies and pushes (schema P3).
+    /// Drops back to the lobby list when the server no longer has this client in its room (A6).
     /// All callbacks take an error message: null means success.
     /// </summary>
     [RequireComponent(typeof(NetClient))]
@@ -42,6 +43,20 @@ namespace Fps.Net
         public event Action RoomsChanged;
         /// <summary>Entered, left, or a member changed.</summary>
         public event Action RoomChanged;
+        /// <summary>
+        /// Entered a room (create or join). The list is the room's recent chat, oldest first
+        /// (empty after a create). Raised before <see cref="RoomChanged"/>.
+        /// </summary>
+        public event Action<RoomInfo, IReadOnlyList<ChatMessage>> RoomEntered;
+        /// <summary>Left the current room: by request, or dropped by the server.</summary>
+        public event Action RoomLeft;
+        /// <summary>Another member entered the current room.</summary>
+        public event Action<PlayerInfo> MemberJoined;
+        /// <summary>Another member left the current room (the info is from before removal).</summary>
+        public event Action<PlayerInfo> MemberLeft;
+
+        /// <summary>Room this client is joining right now (0 when none): pushes for it are buffered.</summary>
+        public uint JoiningRoomId => joiningRoomId;
 
         private NetClient net;
         private string displayName;
@@ -51,6 +66,10 @@ namespace Fps.Net
         // so they are buffered and replayed on top of the reply's snapshot.
         private uint joiningRoomId;
         private readonly List<Envelope> bufferedPushes = new List<Envelope>();
+        // A leave request is in flight: the server's leave push about this client is expected.
+        private bool leaving;
+        // Why the server dropped this client from its room; shown once by the lobby screen.
+        private string pendingNotice;
 
         public PlayerInfo Me => CurrentRoom == null ? null : FindPlayer(MyPlayerId);
 
@@ -118,7 +137,7 @@ namespace Fps.Net
                 var res = reply.ResCreateRoom;
                 // Room id is unknown until now, so subscribe after the reply (see P3 notes).
                 net.Subscribe(NetClient.RoomTopic(res.Room.RoomId));
-                EnterRoom(res.Room, res.YourPlayerId);
+                EnterRoom(res.Room, res.YourPlayerId, null);
             }, onDone);
         }
 
@@ -139,7 +158,7 @@ namespace Fps.Net
             SendWithLeaveRetry(request, Envelope.PayloadOneofCase.ResJoinRoom, reply =>
             {
                 var res = reply.ResJoinRoom;
-                EnterRoom(res.Room, res.YourPlayerId);
+                EnterRoom(res.Room, res.YourPlayerId, res.RecentChat);
             }, err =>
             {
                 if (err != null && CurrentRoom == null) net.Unsubscribe(NetClient.RoomTopic(roomId));
@@ -156,20 +175,48 @@ namespace Fps.Net
             if (!TryBeginBusy(out string error)) { onDone?.Invoke(error); return; }
 
             uint roomId = CurrentRoom.RoomId;
+            leaving = true;
             net.Send(new Envelope { ReqLeaveRoom = new ReqLeaveRoom() }, reply =>
             {
                 Busy = false;
+                leaving = false;
                 string err = CheckReply(reply, Envelope.PayloadOneofCase.ResLeaveRoom);
                 if (err == null && reply.ResLeaveRoom.Result != RoomResult.RoomOk
                     && reply.ResLeaveRoom.Result != RoomResult.RoomNotInRoom)
                     err = Describe(reply.ResLeaveRoom.Result);
-                net.Unsubscribe(NetClient.RoomTopic(roomId));
-                CurrentRoom = null;
-                MyPlayerId = 0;
-                RaiseRoomChanged();
-                RefreshRooms();
+                // Dropped by the server while the request was in flight: already cleared.
+                if (CurrentRoom != null && CurrentRoom.RoomId == roomId) ClearRoom();
                 onDone?.Invoke(err);
             });
+        }
+
+        /// <summary>
+        /// The server no longer has this client in its room (decision A6: timed out, or a reply
+        /// said "not in room"). Clears the room locally and leaves a notice for the lobby screen.
+        /// </summary>
+        public void DropFromRoom(string notice)
+        {
+            if (CurrentRoom == null) return;
+            pendingNotice = notice;
+            ClearRoom();
+        }
+
+        /// <summary>Returns and clears the notice left by <see cref="DropFromRoom"/>.</summary>
+        public string TakeNotice()
+        {
+            string notice = pendingNotice;
+            pendingNotice = null;
+            return notice;
+        }
+
+        private void ClearRoom()
+        {
+            net.Unsubscribe(NetClient.RoomTopic(CurrentRoom.RoomId));
+            CurrentRoom = null;
+            MyPlayerId = 0;
+            Raise(RoomLeft);
+            RaiseRoomChanged();
+            RefreshRooms();
         }
 
         /// <summary>Spectate (characterId ignored) or play with a character (characterId != 0).</summary>
@@ -192,8 +239,16 @@ namespace Fps.Net
                 {
                     var res = reply.ResSetLobbyState;
                     if (res.You != null && CurrentRoom != null) Upsert(res.You);
-                    if (res.Result != RoomResult.RoomOk) err = Describe(res.Result);
-                    RaiseRoomChanged();
+                    if (res.Result == RoomResult.RoomNotInRoom)
+                    {
+                        DropFromRoom("You are no longer in that lobby.");
+                        err = null;
+                    }
+                    else
+                    {
+                        if (res.Result != RoomResult.RoomOk) err = Describe(res.Result);
+                        RaiseRoomChanged();
+                    }
                 }
                 onDone?.Invoke(err);
             });
@@ -247,11 +302,19 @@ namespace Fps.Net
             }
         }
 
-        private void EnterRoom(RoomInfo room, uint myPlayerId)
+        private void EnterRoom(RoomInfo room, uint myPlayerId, IReadOnlyList<ChatMessage> recentChat)
         {
             CurrentRoom = room.Clone();
             MyPlayerId = myPlayerId;
-            foreach (Envelope push in bufferedPushes) Apply(push);
+            pendingNotice = null;
+            try { RoomEntered?.Invoke(CurrentRoom, recentChat ?? (IReadOnlyList<ChatMessage>)Array.Empty<ChatMessage>()); }
+            catch (Exception e) { Debug.LogException(e); }
+            // Replay pushes that arrived during the join. Skip leave pushes about this client: they
+            // come from the leave-and-retry in SendWithLeaveRetry (same player id, same room).
+            foreach (Envelope push in bufferedPushes)
+                if (push.PayloadCase != Envelope.PayloadOneofCase.ResLeaveRoomPush
+                    || push.ResLeaveRoomPush.PlayerId != myPlayerId)
+                    Apply(push);
             bufferedPushes.Clear();
             joiningRoomId = 0;
             RaiseRoomChanged();
@@ -270,7 +333,9 @@ namespace Fps.Net
                     uint roomId = RoomIdOf(push);
                     if (CurrentRoom == null && roomId == joiningRoomId && joiningRoomId != 0)
                         bufferedPushes.Add(push);
-                    else if (CurrentRoom != null && CurrentRoom.RoomId == roomId && Apply(push))
+                    // Apply may drop this client (a leave push about itself); RoomChanged was raised then.
+                    else if (CurrentRoom != null && CurrentRoom.RoomId == roomId && Apply(push)
+                             && CurrentRoom != null)
                         RaiseRoomChanged();
                     return;
             }
@@ -298,10 +363,22 @@ namespace Fps.Net
                     return Upsert(push.ResLobbyStatePush.Player);
                 case Envelope.PayloadOneofCase.ResLeaveRoomPush:
                     uint id = push.ResLeaveRoomPush.PlayerId;
-                    if (id == MyPlayerId) return false;
+                    if (id == MyPlayerId)
+                    {
+                        // Our own leave request causes this push too; only an unrequested one is a drop.
+                        if (!leaving) DropFromRoom("You were removed from the lobby (connection timed out).");
+                        return false;
+                    }
                     var players = CurrentRoom.Players;
                     for (int i = 0; i < players.Count; i++)
-                        if (players[i].PlayerId == id) { players.RemoveAt(i); return true; }
+                    {
+                        if (players[i].PlayerId != id) continue;
+                        PlayerInfo left = players[i];
+                        players.RemoveAt(i);
+                        try { MemberLeft?.Invoke(left); }
+                        catch (Exception e) { Debug.LogException(e); }
+                        return true;
+                    }
                     return false;
                 default:
                     return false;
@@ -320,6 +397,11 @@ namespace Fps.Net
                 return true;
             }
             players.Add(player.Clone());
+            if (player.PlayerId != MyPlayerId)
+            {
+                try { MemberJoined?.Invoke(player); }
+                catch (Exception e) { Debug.LogException(e); }
+            }
             return true;
         }
 
@@ -335,6 +417,12 @@ namespace Fps.Net
             rooms.Clear();
             rooms.AddRange(list);
             try { RoomsChanged?.Invoke(); }
+            catch (Exception e) { Debug.LogException(e); }
+        }
+
+        private static void Raise(Action handler)
+        {
+            try { handler?.Invoke(); }
             catch (Exception e) { Debug.LogException(e); }
         }
 

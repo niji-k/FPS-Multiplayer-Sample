@@ -20,6 +20,12 @@ public class MenuController : MonoBehaviour
 
     public void ShowRoomMenu() => Show(roomMenu);
 
+    /// <summary>Hides every panel (in a room, the room menu is the Esc overlay over the game, C8).</summary>
+    public void HideAll() => Show(null);
+
+    public GameObject RoomMenuPanel => roomMenu;
+    public bool RoomMenuVisible => roomMenu != null && roomMenu.activeSelf;
+
     private void Show(GameObject panel)
     {
         SetActive(mainMenu, panel == mainMenu);

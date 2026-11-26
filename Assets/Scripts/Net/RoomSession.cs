@@ -58,6 +58,11 @@ namespace Fps.Net
         /// <summary>Room this client is joining right now (0 when none): pushes for it are buffered.</summary>
         public uint JoiningRoomId => joiningRoomId;
 
+        /// <summary>Match state from the create/join reply (A16). Set before RoomEntered is raised.</summary>
+        public MatchState JoinMatch { get; private set; }
+        /// <summary>Game config from the create/join reply (A16). Set before RoomEntered is raised.</summary>
+        public GameConfig JoinGameConfig { get; private set; }
+
         private NetClient net;
         private string displayName;
         private readonly List<RoomSummary> rooms = new List<RoomSummary>();
@@ -137,7 +142,7 @@ namespace Fps.Net
                 var res = reply.ResCreateRoom;
                 // Room id is unknown until now, so subscribe after the reply (see P3 notes).
                 net.Subscribe(NetClient.RoomTopic(res.Room.RoomId));
-                EnterRoom(res.Room, res.YourPlayerId, null);
+                EnterRoom(res.Room, res.YourPlayerId, null, res.Match, res.Game);
             }, onDone);
         }
 
@@ -158,7 +163,7 @@ namespace Fps.Net
             SendWithLeaveRetry(request, Envelope.PayloadOneofCase.ResJoinRoom, reply =>
             {
                 var res = reply.ResJoinRoom;
-                EnterRoom(res.Room, res.YourPlayerId, res.RecentChat);
+                EnterRoom(res.Room, res.YourPlayerId, res.RecentChat, res.Match, res.Game);
             }, err =>
             {
                 if (err != null && CurrentRoom == null) net.Unsubscribe(NetClient.RoomTopic(roomId));
@@ -302,10 +307,13 @@ namespace Fps.Net
             }
         }
 
-        private void EnterRoom(RoomInfo room, uint myPlayerId, IReadOnlyList<ChatMessage> recentChat)
+        private void EnterRoom(RoomInfo room, uint myPlayerId, IReadOnlyList<ChatMessage> recentChat,
+            MatchState match, GameConfig game)
         {
             CurrentRoom = room.Clone();
             MyPlayerId = myPlayerId;
+            JoinMatch = match?.Clone();
+            JoinGameConfig = game?.Clone();
             pendingNotice = null;
             try { RoomEntered?.Invoke(CurrentRoom, recentChat ?? (IReadOnlyList<ChatMessage>)Array.Empty<ChatMessage>()); }
             catch (Exception e) { Debug.LogException(e); }

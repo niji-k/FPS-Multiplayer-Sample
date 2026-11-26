@@ -118,6 +118,18 @@ namespace Fps.Net
             });
         }
 
+        /// <summary>
+        /// Fire-and-forget send with request_id 0 (A16: only ReqMove, ReqFire, ReqReload). No reply,
+        /// no timeout; dropped silently when offline.
+        /// </summary>
+        public void SendOneWay(Envelope message)
+        {
+            if (commands == null) return;
+            message.RequestId = 0;
+            byte[] bytes = message.ToByteArray();
+            commands.Enqueue(() => dealer.TrySendFrame(TimeSpan.Zero, bytes));
+        }
+
         public void Subscribe(string topic) => commands?.Enqueue(() => subscriber.Subscribe(topic));
         public void Unsubscribe(string topic) => commands?.Enqueue(() => subscriber.Unsubscribe(topic));
 

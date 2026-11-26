@@ -24,38 +24,47 @@ namespace Fps.Protocol {
     static EnvelopeReflection() {
       byte[] descriptorData = global::System.Convert.FromBase64String(
           string.Concat(
-            "Cg5lbnZlbG9wZS5wcm90bxIDZnBzGgpjaGF0LnByb3RvGgpyb29tLnByb3Rv",
-            "IqYHCghFbnZlbG9wZRISCgpyZXF1ZXN0X2lkGAEgASgNEh0KBWVycm9yGAIg",
-            "ASgOMg4uZnBzLkVycm9yQ29kZRIgCghyZXFfcGluZxgQIAEoCzIMLmZwcy5S",
-            "ZXFQaW5nSAASIAoIcmVzX3BpbmcYESABKAsyDC5mcHMuUmVzUGluZ0gAEikK",
-            "DXJlcV9yb29tX2xpc3QYZCABKAsyEC5mcHMuUmVxUm9vbUxpc3RIABIpCg1y",
-            "ZXNfcm9vbV9saXN0GGUgASgLMhAuZnBzLlJlc1Jvb21MaXN0SAASLQoPcmVx",
-            "X2NyZWF0ZV9yb29tGGYgASgLMhIuZnBzLlJlcUNyZWF0ZVJvb21IABItCg9y",
-            "ZXNfY3JlYXRlX3Jvb20YZyABKAsyEi5mcHMuUmVzQ3JlYXRlUm9vbUgAEikK",
-            "DXJlcV9qb2luX3Jvb20YaCABKAsyEC5mcHMuUmVxSm9pblJvb21IABIpCg1y",
-            "ZXNfam9pbl9yb29tGGkgASgLMhAuZnBzLlJlc0pvaW5Sb29tSAASKwoOcmVx",
-            "X2xlYXZlX3Jvb20YaiABKAsyES5mcHMuUmVxTGVhdmVSb29tSAASKwoOcmVz",
-            "X2xlYXZlX3Jvb20YayABKAsyES5mcHMuUmVzTGVhdmVSb29tSAASNAoTcmVx",
-            "X3NldF9sb2JieV9zdGF0ZRhsIAEoCzIVLmZwcy5SZXFTZXRMb2JieVN0YXRl",
-            "SAASNAoTcmVzX3NldF9sb2JieV9zdGF0ZRhtIAEoCzIVLmZwcy5SZXNTZXRM",
-            "b2JieVN0YXRlSAASNAoTcmVzX2VudGVyX3Jvb21fcHVzaBhuIAEoCzIVLmZw",
-            "cy5SZXNFbnRlclJvb21QdXNoSAASNAoTcmVzX2xlYXZlX3Jvb21fcHVzaBhv",
-            "IAEoCzIVLmZwcy5SZXNMZWF2ZVJvb21QdXNoSAASNgoUcmVzX2xvYmJ5X3N0",
-            "YXRlX3B1c2gYcCABKAsyFi5mcHMuUmVzTG9iYnlTdGF0ZVB1c2hIABIyChJy",
-            "ZXNfcm9vbV9saXN0X3B1c2gYcSABKAsyFC5mcHMuUmVzUm9vbUxpc3RQdXNo",
-            "SAASIQoIcmVxX2NoYXQYyAEgASgLMgwuZnBzLlJlcUNoYXRIABIhCghyZXNf",
-            "Y2hhdBjJASABKAsyDC5mcHMuUmVzQ2hhdEgAEioKDXJlc19jaGF0X3B1c2gY",
-            "ygEgASgLMhAuZnBzLlJlc0NoYXRQdXNoSABCCQoHcGF5bG9hZCIhCgdSZXFQ",
-            "aW5nEhYKDmNsaWVudF90aW1lX21zGAEgASgEIjkKB1Jlc1BpbmcSFgoOY2xp",
-            "ZW50X3RpbWVfbXMYASABKAQSFgoOc2VydmVyX3RpbWVfbXMYAiABKAQqcwoJ",
-            "RXJyb3JDb2RlEg4KCkVSUk9SX05PTkUQABITCg9FUlJPUl9NQUxGT1JNRUQQ",
-            "ARIWChJFUlJPUl9VTktOT1dOX1RZUEUQAhIVChFFUlJPUl9CQURfUkVRVUVT",
-            "VBADEhIKDkVSUk9SX0lOVEVSTkFMEARCEUgBqgIMRnBzLlByb3RvY29sYgZw",
-            "cm90bzM="));
+            "Cg5lbnZlbG9wZS5wcm90bxIDZnBzGgpjaGF0LnByb3RvGg5nYW1lcGxheS5w",
+            "cm90bxoLbWF0Y2gucHJvdG8aCnJvb20ucHJvdG8itgoKCEVudmVsb3BlEhIK",
+            "CnJlcXVlc3RfaWQYASABKA0SHQoFZXJyb3IYAiABKA4yDi5mcHMuRXJyb3JD",
+            "b2RlEiAKCHJlcV9waW5nGBAgASgLMgwuZnBzLlJlcVBpbmdIABIgCghyZXNf",
+            "cGluZxgRIAEoCzIMLmZwcy5SZXNQaW5nSAASKQoNcmVxX3Jvb21fbGlzdBhk",
+            "IAEoCzIQLmZwcy5SZXFSb29tTGlzdEgAEikKDXJlc19yb29tX2xpc3QYZSAB",
+            "KAsyEC5mcHMuUmVzUm9vbUxpc3RIABItCg9yZXFfY3JlYXRlX3Jvb20YZiAB",
+            "KAsyEi5mcHMuUmVxQ3JlYXRlUm9vbUgAEi0KD3Jlc19jcmVhdGVfcm9vbRhn",
+            "IAEoCzISLmZwcy5SZXNDcmVhdGVSb29tSAASKQoNcmVxX2pvaW5fcm9vbRho",
+            "IAEoCzIQLmZwcy5SZXFKb2luUm9vbUgAEikKDXJlc19qb2luX3Jvb20YaSAB",
+            "KAsyEC5mcHMuUmVzSm9pblJvb21IABIrCg5yZXFfbGVhdmVfcm9vbRhqIAEo",
+            "CzIRLmZwcy5SZXFMZWF2ZVJvb21IABIrCg5yZXNfbGVhdmVfcm9vbRhrIAEo",
+            "CzIRLmZwcy5SZXNMZWF2ZVJvb21IABI0ChNyZXFfc2V0X2xvYmJ5X3N0YXRl",
+            "GGwgASgLMhUuZnBzLlJlcVNldExvYmJ5U3RhdGVIABI0ChNyZXNfc2V0X2xv",
+            "YmJ5X3N0YXRlGG0gASgLMhUuZnBzLlJlc1NldExvYmJ5U3RhdGVIABI0ChNy",
+            "ZXNfZW50ZXJfcm9vbV9wdXNoGG4gASgLMhUuZnBzLlJlc0VudGVyUm9vbVB1",
+            "c2hIABI0ChNyZXNfbGVhdmVfcm9vbV9wdXNoGG8gASgLMhUuZnBzLlJlc0xl",
+            "YXZlUm9vbVB1c2hIABI2ChRyZXNfbG9iYnlfc3RhdGVfcHVzaBhwIAEoCzIW",
+            "LmZwcy5SZXNMb2JieVN0YXRlUHVzaEgAEjIKEnJlc19yb29tX2xpc3RfcHVz",
+            "aBhxIAEoCzIULmZwcy5SZXNSb29tTGlzdFB1c2hIABIhCghyZXFfY2hhdBjI",
+            "ASABKAsyDC5mcHMuUmVxQ2hhdEgAEiEKCHJlc19jaGF0GMkBIAEoCzIMLmZw",
+            "cy5SZXNDaGF0SAASKgoNcmVzX2NoYXRfcHVzaBjKASABKAsyEC5mcHMuUmVz",
+            "Q2hhdFB1c2hIABI3ChRyZXNfbWF0Y2hfc3RhdGVfcHVzaBisAiABKAsyFi5m",
+            "cHMuUmVzTWF0Y2hTdGF0ZVB1c2hIABIhCghyZXFfbW92ZRiQAyABKAsyDC5m",
+            "cHMuUmVxTW92ZUgAEiEKCHJlcV9maXJlGJEDIAEoCzIMLmZwcy5SZXFGaXJl",
+            "SAASJQoKcmVxX3JlbG9hZBiSAyABKAsyDi5mcHMuUmVxUmVsb2FkSAASMgoR",
+            "cmVzX3NuYXBzaG90X3B1c2gYmgMgASgLMhQuZnBzLlJlc1NuYXBzaG90UHVz",
+            "aEgAEiwKDnJlc19zcGF3bl9wdXNoGJsDIAEoCzIRLmZwcy5SZXNTcGF3blB1",
+            "c2hIABIuCg9yZXNfYnVsbGV0X3B1c2gYnAMgASgLMhIuZnBzLlJlc0J1bGxl",
+            "dFB1c2hIABIoCgxyZXNfaGl0X3B1c2gYnQMgASgLMg8uZnBzLlJlc0hpdFB1",
+            "c2hIABIsCg5yZXNfZGVhdGhfcHVzaBieAyABKAsyES5mcHMuUmVzRGVhdGhQ",
+            "dXNoSABCCQoHcGF5bG9hZCIhCgdSZXFQaW5nEhYKDmNsaWVudF90aW1lX21z",
+            "GAEgASgEIjkKB1Jlc1BpbmcSFgoOY2xpZW50X3RpbWVfbXMYASABKAQSFgoO",
+            "c2VydmVyX3RpbWVfbXMYAiABKAQqcwoJRXJyb3JDb2RlEg4KCkVSUk9SX05P",
+            "TkUQABITCg9FUlJPUl9NQUxGT1JNRUQQARIWChJFUlJPUl9VTktOT1dOX1RZ",
+            "UEUQAhIVChFFUlJPUl9CQURfUkVRVUVTVBADEhIKDkVSUk9SX0lOVEVSTkFM",
+            "EARCEUgBqgIMRnBzLlByb3RvY29sYgZwcm90bzM="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
-          new pbr::FileDescriptor[] { global::Fps.Protocol.ChatReflection.Descriptor, global::Fps.Protocol.RoomReflection.Descriptor, },
+          new pbr::FileDescriptor[] { global::Fps.Protocol.ChatReflection.Descriptor, global::Fps.Protocol.GameplayReflection.Descriptor, global::Fps.Protocol.MatchReflection.Descriptor, global::Fps.Protocol.RoomReflection.Descriptor, },
           new pbr::GeneratedClrTypeInfo(new[] {typeof(global::Fps.Protocol.ErrorCode), }, null, new pbr::GeneratedClrTypeInfo[] {
-            new pbr::GeneratedClrTypeInfo(typeof(global::Fps.Protocol.Envelope), global::Fps.Protocol.Envelope.Parser, new[]{ "RequestId", "Error", "ReqPing", "ResPing", "ReqRoomList", "ResRoomList", "ReqCreateRoom", "ResCreateRoom", "ReqJoinRoom", "ResJoinRoom", "ReqLeaveRoom", "ResLeaveRoom", "ReqSetLobbyState", "ResSetLobbyState", "ResEnterRoomPush", "ResLeaveRoomPush", "ResLobbyStatePush", "ResRoomListPush", "ReqChat", "ResChat", "ResChatPush" }, new[]{ "Payload" }, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Fps.Protocol.Envelope), global::Fps.Protocol.Envelope.Parser, new[]{ "RequestId", "Error", "ReqPing", "ResPing", "ReqRoomList", "ResRoomList", "ReqCreateRoom", "ResCreateRoom", "ReqJoinRoom", "ResJoinRoom", "ReqLeaveRoom", "ResLeaveRoom", "ReqSetLobbyState", "ResSetLobbyState", "ResEnterRoomPush", "ResLeaveRoomPush", "ResLobbyStatePush", "ResRoomListPush", "ReqChat", "ResChat", "ResChatPush", "ResMatchStatePush", "ReqMove", "ReqFire", "ReqReload", "ResSnapshotPush", "ResSpawnPush", "ResBulletPush", "ResHitPush", "ResDeathPush" }, new[]{ "Payload" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Fps.Protocol.ReqPing), global::Fps.Protocol.ReqPing.Parser, new[]{ "ClientTimeMs" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Fps.Protocol.ResPing), global::Fps.Protocol.ResPing.Parser, new[]{ "ClientTimeMs", "ServerTimeMs" }, null, null, null, null)
           }));
@@ -78,7 +87,7 @@ namespace Fps.Protocol {
     /// </summary>
     [pbr::OriginalName("ERROR_UNKNOWN_TYPE")] ErrorUnknownType = 2,
     /// <summary>
-    /// Parsed, but request_id is 0 or the payload is invalid.
+    /// Parsed, but request_id is 0 (except 400-402) or the payload is invalid.
     /// </summary>
     [pbr::OriginalName("ERROR_BAD_REQUEST")] ErrorBadRequest = 3,
     /// <summary>
@@ -183,6 +192,33 @@ namespace Fps.Protocol {
           break;
         case PayloadOneofCase.ResChatPush:
           ResChatPush = other.ResChatPush.Clone();
+          break;
+        case PayloadOneofCase.ResMatchStatePush:
+          ResMatchStatePush = other.ResMatchStatePush.Clone();
+          break;
+        case PayloadOneofCase.ReqMove:
+          ReqMove = other.ReqMove.Clone();
+          break;
+        case PayloadOneofCase.ReqFire:
+          ReqFire = other.ReqFire.Clone();
+          break;
+        case PayloadOneofCase.ReqReload:
+          ReqReload = other.ReqReload.Clone();
+          break;
+        case PayloadOneofCase.ResSnapshotPush:
+          ResSnapshotPush = other.ResSnapshotPush.Clone();
+          break;
+        case PayloadOneofCase.ResSpawnPush:
+          ResSpawnPush = other.ResSpawnPush.Clone();
+          break;
+        case PayloadOneofCase.ResBulletPush:
+          ResBulletPush = other.ResBulletPush.Clone();
+          break;
+        case PayloadOneofCase.ResHitPush:
+          ResHitPush = other.ResHitPush.Clone();
+          break;
+        case PayloadOneofCase.ResDeathPush:
+          ResDeathPush = other.ResDeathPush.Clone();
           break;
       }
 
@@ -462,6 +498,120 @@ namespace Fps.Protocol {
       }
     }
 
+    /// <summary>Field number for the "res_match_state_push" field.</summary>
+    public const int ResMatchStatePushFieldNumber = 300;
+    /// <summary>
+    /// Match 300-399 (match.proto)
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Fps.Protocol.ResMatchStatePush ResMatchStatePush {
+      get { return payloadCase_ == PayloadOneofCase.ResMatchStatePush ? (global::Fps.Protocol.ResMatchStatePush) payload_ : null; }
+      set {
+        payload_ = value;
+        payloadCase_ = value == null ? PayloadOneofCase.None : PayloadOneofCase.ResMatchStatePush;
+      }
+    }
+
+    /// <summary>Field number for the "req_move" field.</summary>
+    public const int ReqMoveFieldNumber = 400;
+    /// <summary>
+    /// Gameplay 400-499 (gameplay.proto)
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Fps.Protocol.ReqMove ReqMove {
+      get { return payloadCase_ == PayloadOneofCase.ReqMove ? (global::Fps.Protocol.ReqMove) payload_ : null; }
+      set {
+        payload_ = value;
+        payloadCase_ = value == null ? PayloadOneofCase.None : PayloadOneofCase.ReqMove;
+      }
+    }
+
+    /// <summary>Field number for the "req_fire" field.</summary>
+    public const int ReqFireFieldNumber = 401;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Fps.Protocol.ReqFire ReqFire {
+      get { return payloadCase_ == PayloadOneofCase.ReqFire ? (global::Fps.Protocol.ReqFire) payload_ : null; }
+      set {
+        payload_ = value;
+        payloadCase_ = value == null ? PayloadOneofCase.None : PayloadOneofCase.ReqFire;
+      }
+    }
+
+    /// <summary>Field number for the "req_reload" field.</summary>
+    public const int ReqReloadFieldNumber = 402;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Fps.Protocol.ReqReload ReqReload {
+      get { return payloadCase_ == PayloadOneofCase.ReqReload ? (global::Fps.Protocol.ReqReload) payload_ : null; }
+      set {
+        payload_ = value;
+        payloadCase_ = value == null ? PayloadOneofCase.None : PayloadOneofCase.ReqReload;
+      }
+    }
+
+    /// <summary>Field number for the "res_snapshot_push" field.</summary>
+    public const int ResSnapshotPushFieldNumber = 410;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Fps.Protocol.ResSnapshotPush ResSnapshotPush {
+      get { return payloadCase_ == PayloadOneofCase.ResSnapshotPush ? (global::Fps.Protocol.ResSnapshotPush) payload_ : null; }
+      set {
+        payload_ = value;
+        payloadCase_ = value == null ? PayloadOneofCase.None : PayloadOneofCase.ResSnapshotPush;
+      }
+    }
+
+    /// <summary>Field number for the "res_spawn_push" field.</summary>
+    public const int ResSpawnPushFieldNumber = 411;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Fps.Protocol.ResSpawnPush ResSpawnPush {
+      get { return payloadCase_ == PayloadOneofCase.ResSpawnPush ? (global::Fps.Protocol.ResSpawnPush) payload_ : null; }
+      set {
+        payload_ = value;
+        payloadCase_ = value == null ? PayloadOneofCase.None : PayloadOneofCase.ResSpawnPush;
+      }
+    }
+
+    /// <summary>Field number for the "res_bullet_push" field.</summary>
+    public const int ResBulletPushFieldNumber = 412;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Fps.Protocol.ResBulletPush ResBulletPush {
+      get { return payloadCase_ == PayloadOneofCase.ResBulletPush ? (global::Fps.Protocol.ResBulletPush) payload_ : null; }
+      set {
+        payload_ = value;
+        payloadCase_ = value == null ? PayloadOneofCase.None : PayloadOneofCase.ResBulletPush;
+      }
+    }
+
+    /// <summary>Field number for the "res_hit_push" field.</summary>
+    public const int ResHitPushFieldNumber = 413;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Fps.Protocol.ResHitPush ResHitPush {
+      get { return payloadCase_ == PayloadOneofCase.ResHitPush ? (global::Fps.Protocol.ResHitPush) payload_ : null; }
+      set {
+        payload_ = value;
+        payloadCase_ = value == null ? PayloadOneofCase.None : PayloadOneofCase.ResHitPush;
+      }
+    }
+
+    /// <summary>Field number for the "res_death_push" field.</summary>
+    public const int ResDeathPushFieldNumber = 414;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Fps.Protocol.ResDeathPush ResDeathPush {
+      get { return payloadCase_ == PayloadOneofCase.ResDeathPush ? (global::Fps.Protocol.ResDeathPush) payload_ : null; }
+      set {
+        payload_ = value;
+        payloadCase_ = value == null ? PayloadOneofCase.None : PayloadOneofCase.ResDeathPush;
+      }
+    }
+
     private object payload_;
     /// <summary>Enum of possible cases for the "payload" oneof.</summary>
     public enum PayloadOneofCase {
@@ -485,6 +635,15 @@ namespace Fps.Protocol {
       ReqChat = 200,
       ResChat = 201,
       ResChatPush = 202,
+      ResMatchStatePush = 300,
+      ReqMove = 400,
+      ReqFire = 401,
+      ReqReload = 402,
+      ResSnapshotPush = 410,
+      ResSpawnPush = 411,
+      ResBulletPush = 412,
+      ResHitPush = 413,
+      ResDeathPush = 414,
     }
     private PayloadOneofCase payloadCase_ = PayloadOneofCase.None;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -536,6 +695,15 @@ namespace Fps.Protocol {
       if (!object.Equals(ReqChat, other.ReqChat)) return false;
       if (!object.Equals(ResChat, other.ResChat)) return false;
       if (!object.Equals(ResChatPush, other.ResChatPush)) return false;
+      if (!object.Equals(ResMatchStatePush, other.ResMatchStatePush)) return false;
+      if (!object.Equals(ReqMove, other.ReqMove)) return false;
+      if (!object.Equals(ReqFire, other.ReqFire)) return false;
+      if (!object.Equals(ReqReload, other.ReqReload)) return false;
+      if (!object.Equals(ResSnapshotPush, other.ResSnapshotPush)) return false;
+      if (!object.Equals(ResSpawnPush, other.ResSpawnPush)) return false;
+      if (!object.Equals(ResBulletPush, other.ResBulletPush)) return false;
+      if (!object.Equals(ResHitPush, other.ResHitPush)) return false;
+      if (!object.Equals(ResDeathPush, other.ResDeathPush)) return false;
       if (PayloadCase != other.PayloadCase) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
@@ -565,6 +733,15 @@ namespace Fps.Protocol {
       if (payloadCase_ == PayloadOneofCase.ReqChat) hash ^= ReqChat.GetHashCode();
       if (payloadCase_ == PayloadOneofCase.ResChat) hash ^= ResChat.GetHashCode();
       if (payloadCase_ == PayloadOneofCase.ResChatPush) hash ^= ResChatPush.GetHashCode();
+      if (payloadCase_ == PayloadOneofCase.ResMatchStatePush) hash ^= ResMatchStatePush.GetHashCode();
+      if (payloadCase_ == PayloadOneofCase.ReqMove) hash ^= ReqMove.GetHashCode();
+      if (payloadCase_ == PayloadOneofCase.ReqFire) hash ^= ReqFire.GetHashCode();
+      if (payloadCase_ == PayloadOneofCase.ReqReload) hash ^= ReqReload.GetHashCode();
+      if (payloadCase_ == PayloadOneofCase.ResSnapshotPush) hash ^= ResSnapshotPush.GetHashCode();
+      if (payloadCase_ == PayloadOneofCase.ResSpawnPush) hash ^= ResSpawnPush.GetHashCode();
+      if (payloadCase_ == PayloadOneofCase.ResBulletPush) hash ^= ResBulletPush.GetHashCode();
+      if (payloadCase_ == PayloadOneofCase.ResHitPush) hash ^= ResHitPush.GetHashCode();
+      if (payloadCase_ == PayloadOneofCase.ResDeathPush) hash ^= ResDeathPush.GetHashCode();
       hash ^= (int) payloadCase_;
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
@@ -668,6 +845,42 @@ namespace Fps.Protocol {
         output.WriteRawTag(210, 12);
         output.WriteMessage(ResChatPush);
       }
+      if (payloadCase_ == PayloadOneofCase.ResMatchStatePush) {
+        output.WriteRawTag(226, 18);
+        output.WriteMessage(ResMatchStatePush);
+      }
+      if (payloadCase_ == PayloadOneofCase.ReqMove) {
+        output.WriteRawTag(130, 25);
+        output.WriteMessage(ReqMove);
+      }
+      if (payloadCase_ == PayloadOneofCase.ReqFire) {
+        output.WriteRawTag(138, 25);
+        output.WriteMessage(ReqFire);
+      }
+      if (payloadCase_ == PayloadOneofCase.ReqReload) {
+        output.WriteRawTag(146, 25);
+        output.WriteMessage(ReqReload);
+      }
+      if (payloadCase_ == PayloadOneofCase.ResSnapshotPush) {
+        output.WriteRawTag(210, 25);
+        output.WriteMessage(ResSnapshotPush);
+      }
+      if (payloadCase_ == PayloadOneofCase.ResSpawnPush) {
+        output.WriteRawTag(218, 25);
+        output.WriteMessage(ResSpawnPush);
+      }
+      if (payloadCase_ == PayloadOneofCase.ResBulletPush) {
+        output.WriteRawTag(226, 25);
+        output.WriteMessage(ResBulletPush);
+      }
+      if (payloadCase_ == PayloadOneofCase.ResHitPush) {
+        output.WriteRawTag(234, 25);
+        output.WriteMessage(ResHitPush);
+      }
+      if (payloadCase_ == PayloadOneofCase.ResDeathPush) {
+        output.WriteRawTag(242, 25);
+        output.WriteMessage(ResDeathPush);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -762,6 +975,42 @@ namespace Fps.Protocol {
         output.WriteRawTag(210, 12);
         output.WriteMessage(ResChatPush);
       }
+      if (payloadCase_ == PayloadOneofCase.ResMatchStatePush) {
+        output.WriteRawTag(226, 18);
+        output.WriteMessage(ResMatchStatePush);
+      }
+      if (payloadCase_ == PayloadOneofCase.ReqMove) {
+        output.WriteRawTag(130, 25);
+        output.WriteMessage(ReqMove);
+      }
+      if (payloadCase_ == PayloadOneofCase.ReqFire) {
+        output.WriteRawTag(138, 25);
+        output.WriteMessage(ReqFire);
+      }
+      if (payloadCase_ == PayloadOneofCase.ReqReload) {
+        output.WriteRawTag(146, 25);
+        output.WriteMessage(ReqReload);
+      }
+      if (payloadCase_ == PayloadOneofCase.ResSnapshotPush) {
+        output.WriteRawTag(210, 25);
+        output.WriteMessage(ResSnapshotPush);
+      }
+      if (payloadCase_ == PayloadOneofCase.ResSpawnPush) {
+        output.WriteRawTag(218, 25);
+        output.WriteMessage(ResSpawnPush);
+      }
+      if (payloadCase_ == PayloadOneofCase.ResBulletPush) {
+        output.WriteRawTag(226, 25);
+        output.WriteMessage(ResBulletPush);
+      }
+      if (payloadCase_ == PayloadOneofCase.ResHitPush) {
+        output.WriteRawTag(234, 25);
+        output.WriteMessage(ResHitPush);
+      }
+      if (payloadCase_ == PayloadOneofCase.ResDeathPush) {
+        output.WriteRawTag(242, 25);
+        output.WriteMessage(ResDeathPush);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -834,6 +1083,33 @@ namespace Fps.Protocol {
       }
       if (payloadCase_ == PayloadOneofCase.ResChatPush) {
         size += 2 + pb::CodedOutputStream.ComputeMessageSize(ResChatPush);
+      }
+      if (payloadCase_ == PayloadOneofCase.ResMatchStatePush) {
+        size += 2 + pb::CodedOutputStream.ComputeMessageSize(ResMatchStatePush);
+      }
+      if (payloadCase_ == PayloadOneofCase.ReqMove) {
+        size += 2 + pb::CodedOutputStream.ComputeMessageSize(ReqMove);
+      }
+      if (payloadCase_ == PayloadOneofCase.ReqFire) {
+        size += 2 + pb::CodedOutputStream.ComputeMessageSize(ReqFire);
+      }
+      if (payloadCase_ == PayloadOneofCase.ReqReload) {
+        size += 2 + pb::CodedOutputStream.ComputeMessageSize(ReqReload);
+      }
+      if (payloadCase_ == PayloadOneofCase.ResSnapshotPush) {
+        size += 2 + pb::CodedOutputStream.ComputeMessageSize(ResSnapshotPush);
+      }
+      if (payloadCase_ == PayloadOneofCase.ResSpawnPush) {
+        size += 2 + pb::CodedOutputStream.ComputeMessageSize(ResSpawnPush);
+      }
+      if (payloadCase_ == PayloadOneofCase.ResBulletPush) {
+        size += 2 + pb::CodedOutputStream.ComputeMessageSize(ResBulletPush);
+      }
+      if (payloadCase_ == PayloadOneofCase.ResHitPush) {
+        size += 2 + pb::CodedOutputStream.ComputeMessageSize(ResHitPush);
+      }
+      if (payloadCase_ == PayloadOneofCase.ResDeathPush) {
+        size += 2 + pb::CodedOutputStream.ComputeMessageSize(ResDeathPush);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -967,6 +1243,60 @@ namespace Fps.Protocol {
             ResChatPush = new global::Fps.Protocol.ResChatPush();
           }
           ResChatPush.MergeFrom(other.ResChatPush);
+          break;
+        case PayloadOneofCase.ResMatchStatePush:
+          if (ResMatchStatePush == null) {
+            ResMatchStatePush = new global::Fps.Protocol.ResMatchStatePush();
+          }
+          ResMatchStatePush.MergeFrom(other.ResMatchStatePush);
+          break;
+        case PayloadOneofCase.ReqMove:
+          if (ReqMove == null) {
+            ReqMove = new global::Fps.Protocol.ReqMove();
+          }
+          ReqMove.MergeFrom(other.ReqMove);
+          break;
+        case PayloadOneofCase.ReqFire:
+          if (ReqFire == null) {
+            ReqFire = new global::Fps.Protocol.ReqFire();
+          }
+          ReqFire.MergeFrom(other.ReqFire);
+          break;
+        case PayloadOneofCase.ReqReload:
+          if (ReqReload == null) {
+            ReqReload = new global::Fps.Protocol.ReqReload();
+          }
+          ReqReload.MergeFrom(other.ReqReload);
+          break;
+        case PayloadOneofCase.ResSnapshotPush:
+          if (ResSnapshotPush == null) {
+            ResSnapshotPush = new global::Fps.Protocol.ResSnapshotPush();
+          }
+          ResSnapshotPush.MergeFrom(other.ResSnapshotPush);
+          break;
+        case PayloadOneofCase.ResSpawnPush:
+          if (ResSpawnPush == null) {
+            ResSpawnPush = new global::Fps.Protocol.ResSpawnPush();
+          }
+          ResSpawnPush.MergeFrom(other.ResSpawnPush);
+          break;
+        case PayloadOneofCase.ResBulletPush:
+          if (ResBulletPush == null) {
+            ResBulletPush = new global::Fps.Protocol.ResBulletPush();
+          }
+          ResBulletPush.MergeFrom(other.ResBulletPush);
+          break;
+        case PayloadOneofCase.ResHitPush:
+          if (ResHitPush == null) {
+            ResHitPush = new global::Fps.Protocol.ResHitPush();
+          }
+          ResHitPush.MergeFrom(other.ResHitPush);
+          break;
+        case PayloadOneofCase.ResDeathPush:
+          if (ResDeathPush == null) {
+            ResDeathPush = new global::Fps.Protocol.ResDeathPush();
+          }
+          ResDeathPush.MergeFrom(other.ResDeathPush);
           break;
       }
 
@@ -1164,6 +1494,87 @@ namespace Fps.Protocol {
             ResChatPush = subBuilder;
             break;
           }
+          case 2402: {
+            global::Fps.Protocol.ResMatchStatePush subBuilder = new global::Fps.Protocol.ResMatchStatePush();
+            if (payloadCase_ == PayloadOneofCase.ResMatchStatePush) {
+              subBuilder.MergeFrom(ResMatchStatePush);
+            }
+            input.ReadMessage(subBuilder);
+            ResMatchStatePush = subBuilder;
+            break;
+          }
+          case 3202: {
+            global::Fps.Protocol.ReqMove subBuilder = new global::Fps.Protocol.ReqMove();
+            if (payloadCase_ == PayloadOneofCase.ReqMove) {
+              subBuilder.MergeFrom(ReqMove);
+            }
+            input.ReadMessage(subBuilder);
+            ReqMove = subBuilder;
+            break;
+          }
+          case 3210: {
+            global::Fps.Protocol.ReqFire subBuilder = new global::Fps.Protocol.ReqFire();
+            if (payloadCase_ == PayloadOneofCase.ReqFire) {
+              subBuilder.MergeFrom(ReqFire);
+            }
+            input.ReadMessage(subBuilder);
+            ReqFire = subBuilder;
+            break;
+          }
+          case 3218: {
+            global::Fps.Protocol.ReqReload subBuilder = new global::Fps.Protocol.ReqReload();
+            if (payloadCase_ == PayloadOneofCase.ReqReload) {
+              subBuilder.MergeFrom(ReqReload);
+            }
+            input.ReadMessage(subBuilder);
+            ReqReload = subBuilder;
+            break;
+          }
+          case 3282: {
+            global::Fps.Protocol.ResSnapshotPush subBuilder = new global::Fps.Protocol.ResSnapshotPush();
+            if (payloadCase_ == PayloadOneofCase.ResSnapshotPush) {
+              subBuilder.MergeFrom(ResSnapshotPush);
+            }
+            input.ReadMessage(subBuilder);
+            ResSnapshotPush = subBuilder;
+            break;
+          }
+          case 3290: {
+            global::Fps.Protocol.ResSpawnPush subBuilder = new global::Fps.Protocol.ResSpawnPush();
+            if (payloadCase_ == PayloadOneofCase.ResSpawnPush) {
+              subBuilder.MergeFrom(ResSpawnPush);
+            }
+            input.ReadMessage(subBuilder);
+            ResSpawnPush = subBuilder;
+            break;
+          }
+          case 3298: {
+            global::Fps.Protocol.ResBulletPush subBuilder = new global::Fps.Protocol.ResBulletPush();
+            if (payloadCase_ == PayloadOneofCase.ResBulletPush) {
+              subBuilder.MergeFrom(ResBulletPush);
+            }
+            input.ReadMessage(subBuilder);
+            ResBulletPush = subBuilder;
+            break;
+          }
+          case 3306: {
+            global::Fps.Protocol.ResHitPush subBuilder = new global::Fps.Protocol.ResHitPush();
+            if (payloadCase_ == PayloadOneofCase.ResHitPush) {
+              subBuilder.MergeFrom(ResHitPush);
+            }
+            input.ReadMessage(subBuilder);
+            ResHitPush = subBuilder;
+            break;
+          }
+          case 3314: {
+            global::Fps.Protocol.ResDeathPush subBuilder = new global::Fps.Protocol.ResDeathPush();
+            if (payloadCase_ == PayloadOneofCase.ResDeathPush) {
+              subBuilder.MergeFrom(ResDeathPush);
+            }
+            input.ReadMessage(subBuilder);
+            ResDeathPush = subBuilder;
+            break;
+          }
         }
       }
     #endif
@@ -1356,6 +1767,87 @@ namespace Fps.Protocol {
             }
             input.ReadMessage(subBuilder);
             ResChatPush = subBuilder;
+            break;
+          }
+          case 2402: {
+            global::Fps.Protocol.ResMatchStatePush subBuilder = new global::Fps.Protocol.ResMatchStatePush();
+            if (payloadCase_ == PayloadOneofCase.ResMatchStatePush) {
+              subBuilder.MergeFrom(ResMatchStatePush);
+            }
+            input.ReadMessage(subBuilder);
+            ResMatchStatePush = subBuilder;
+            break;
+          }
+          case 3202: {
+            global::Fps.Protocol.ReqMove subBuilder = new global::Fps.Protocol.ReqMove();
+            if (payloadCase_ == PayloadOneofCase.ReqMove) {
+              subBuilder.MergeFrom(ReqMove);
+            }
+            input.ReadMessage(subBuilder);
+            ReqMove = subBuilder;
+            break;
+          }
+          case 3210: {
+            global::Fps.Protocol.ReqFire subBuilder = new global::Fps.Protocol.ReqFire();
+            if (payloadCase_ == PayloadOneofCase.ReqFire) {
+              subBuilder.MergeFrom(ReqFire);
+            }
+            input.ReadMessage(subBuilder);
+            ReqFire = subBuilder;
+            break;
+          }
+          case 3218: {
+            global::Fps.Protocol.ReqReload subBuilder = new global::Fps.Protocol.ReqReload();
+            if (payloadCase_ == PayloadOneofCase.ReqReload) {
+              subBuilder.MergeFrom(ReqReload);
+            }
+            input.ReadMessage(subBuilder);
+            ReqReload = subBuilder;
+            break;
+          }
+          case 3282: {
+            global::Fps.Protocol.ResSnapshotPush subBuilder = new global::Fps.Protocol.ResSnapshotPush();
+            if (payloadCase_ == PayloadOneofCase.ResSnapshotPush) {
+              subBuilder.MergeFrom(ResSnapshotPush);
+            }
+            input.ReadMessage(subBuilder);
+            ResSnapshotPush = subBuilder;
+            break;
+          }
+          case 3290: {
+            global::Fps.Protocol.ResSpawnPush subBuilder = new global::Fps.Protocol.ResSpawnPush();
+            if (payloadCase_ == PayloadOneofCase.ResSpawnPush) {
+              subBuilder.MergeFrom(ResSpawnPush);
+            }
+            input.ReadMessage(subBuilder);
+            ResSpawnPush = subBuilder;
+            break;
+          }
+          case 3298: {
+            global::Fps.Protocol.ResBulletPush subBuilder = new global::Fps.Protocol.ResBulletPush();
+            if (payloadCase_ == PayloadOneofCase.ResBulletPush) {
+              subBuilder.MergeFrom(ResBulletPush);
+            }
+            input.ReadMessage(subBuilder);
+            ResBulletPush = subBuilder;
+            break;
+          }
+          case 3306: {
+            global::Fps.Protocol.ResHitPush subBuilder = new global::Fps.Protocol.ResHitPush();
+            if (payloadCase_ == PayloadOneofCase.ResHitPush) {
+              subBuilder.MergeFrom(ResHitPush);
+            }
+            input.ReadMessage(subBuilder);
+            ResHitPush = subBuilder;
+            break;
+          }
+          case 3314: {
+            global::Fps.Protocol.ResDeathPush subBuilder = new global::Fps.Protocol.ResDeathPush();
+            if (payloadCase_ == PayloadOneofCase.ResDeathPush) {
+              subBuilder.MergeFrom(ResDeathPush);
+            }
+            input.ReadMessage(subBuilder);
+            ResDeathPush = subBuilder;
             break;
           }
         }

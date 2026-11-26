@@ -19,6 +19,11 @@ public class PlayerRow : MonoBehaviour
         bool playing = player.Role == PlayerRole.RolePlayer;
         roleText.text = playing ? "Player" : "Spectator";
         characterText.text = playing ? CharacterCatalog.Name(player.CharacterId) : "-";
+        if (player.HasPendingChange) // A13: applied when the character dies.
+        {
+            string next = player.PendingRole == PlayerRole.RolePlayer ? CharacterCatalog.Name(player.PendingCharacterId) : "Spectator";
+            characterText.text = "-> " + next; // The column is narrow; the current character is in the game.
+        }
         background.color = isMe ? meColor : normalColor;
     }
 }

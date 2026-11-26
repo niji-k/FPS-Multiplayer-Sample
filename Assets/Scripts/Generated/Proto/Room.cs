@@ -24,54 +24,59 @@ namespace Fps.Protocol {
     static RoomReflection() {
       byte[] descriptorData = global::System.Convert.FromBase64String(
           string.Concat(
-            "Cgpyb29tLnByb3RvEgNmcHMaCmNoYXQucHJvdG8iagoKUGxheWVySW5mbxIR",
-            "CglwbGF5ZXJfaWQYASABKA0SFAoMZGlzcGxheV9uYW1lGAIgASgJEh0KBHJv",
-            "bGUYAyABKA4yDy5mcHMuUGxheWVyUm9sZRIUCgxjaGFyYWN0ZXJfaWQYBCAB",
-            "KA0ibQoLUm9vbVN1bW1hcnkSDwoHcm9vbV9pZBgBIAEoDRIMCgRuYW1lGAIg",
-            "ASgJEhQKDG1lbWJlcl9jb3VudBgDIAEoDRIUCgxwbGF5ZXJfY291bnQYBCAB",
-            "KA0SEwoLbWF4X3BsYXllcnMYBSABKA0iYAoIUm9vbUluZm8SDwoHcm9vbV9p",
-            "ZBgBIAEoDRIMCgRuYW1lGAIgASgJEhMKC21heF9wbGF5ZXJzGAMgASgNEiAK",
-            "B3BsYXllcnMYBCADKAsyDy5mcHMuUGxheWVySW5mbyINCgtSZXFSb29tTGlz",
-            "dCIuCgtSZXNSb29tTGlzdBIfCgVyb29tcxgBIAMoCzIQLmZwcy5Sb29tU3Vt",
-            "bWFyeSJNCg1SZXFDcmVhdGVSb29tEhEKCXJvb21fbmFtZRgBIAEoCRIUCgxk",
-            "aXNwbGF5X25hbWUYAiABKAkSEwoLbWF4X3BsYXllcnMYAyABKA0iZQoNUmVz",
-            "Q3JlYXRlUm9vbRIfCgZyZXN1bHQYASABKA4yDy5mcHMuUm9vbVJlc3VsdBIb",
-            "CgRyb29tGAIgASgLMg0uZnBzLlJvb21JbmZvEhYKDnlvdXJfcGxheWVyX2lk",
-            "GAMgASgNIjQKC1JlcUpvaW5Sb29tEg8KB3Jvb21faWQYASABKA0SFAoMZGlz",
-            "cGxheV9uYW1lGAIgASgJIooBCgtSZXNKb2luUm9vbRIfCgZyZXN1bHQYASAB",
-            "KA4yDy5mcHMuUm9vbVJlc3VsdBIbCgRyb29tGAIgASgLMg0uZnBzLlJvb21J",
-            "bmZvEhYKDnlvdXJfcGxheWVyX2lkGAMgASgNEiUKC3JlY2VudF9jaGF0GAQg",
-            "AygLMhAuZnBzLkNoYXRNZXNzYWdlIg4KDFJlcUxlYXZlUm9vbSIvCgxSZXNM",
-            "ZWF2ZVJvb20SHwoGcmVzdWx0GAEgASgOMg8uZnBzLlJvb21SZXN1bHQiRwoQ",
-            "UmVxU2V0TG9iYnlTdGF0ZRIdCgRyb2xlGAEgASgOMg8uZnBzLlBsYXllclJv",
-            "bGUSFAoMY2hhcmFjdGVyX2lkGAIgASgNIlEKEFJlc1NldExvYmJ5U3RhdGUS",
-            "HwoGcmVzdWx0GAEgASgOMg8uZnBzLlJvb21SZXN1bHQSHAoDeW91GAIgASgL",
-            "Mg8uZnBzLlBsYXllckluZm8iRAoQUmVzRW50ZXJSb29tUHVzaBIPCgdyb29t",
-            "X2lkGAEgASgNEh8KBnBsYXllchgCIAEoCzIPLmZwcy5QbGF5ZXJJbmZvIjYK",
-            "EFJlc0xlYXZlUm9vbVB1c2gSDwoHcm9vbV9pZBgBIAEoDRIRCglwbGF5ZXJf",
-            "aWQYAiABKA0iRQoRUmVzTG9iYnlTdGF0ZVB1c2gSDwoHcm9vbV9pZBgBIAEo",
-            "DRIfCgZwbGF5ZXIYAiABKAsyDy5mcHMuUGxheWVySW5mbyIyCg9SZXNSb29t",
-            "TGlzdFB1c2gSHwoFcm9vbXMYASADKAsyEC5mcHMuUm9vbVN1bW1hcnkq+AEK",
-            "ClJvb21SZXN1bHQSCwoHUk9PTV9PSxAAEhIKDlJPT01fTk9UX0ZPVU5EEAES",
-            "DQoJUk9PTV9GVUxMEAISFQoRUk9PTV9QTEFZRVJTX0ZVTEwQAxIYChRST09N",
-            "X0FMUkVBRFlfSU5fUk9PTRAEEhQKEFJPT01fTk9UX0lOX1JPT00QBRIaChZS",
-            "T09NX0lOVkFMSURfUk9PTV9OQU1FEAYSHQoZUk9PTV9JTlZBTElEX0RJU1BM",
-            "QVlfTkFNRRAHEhwKGFJPT01fSU5WQUxJRF9NQVhfUExBWUVSUxAIEhoKFlJP",
-            "T01fSU5WQUxJRF9DSEFSQUNURVIQCSoxCgpQbGF5ZXJSb2xlEhIKDlJPTEVf",
-            "U1BFQ1RBVE9SEAASDwoLUk9MRV9QTEFZRVIQAUIRSAGqAgxGcHMuUHJvdG9j",
-            "b2xiBnByb3RvMw=="));
+            "Cgpyb29tLnByb3RvEgNmcHMaCmNoYXQucHJvdG8aDmdhbWVwbGF5LnByb3Rv",
+            "GgttYXRjaC5wcm90byLLAQoKUGxheWVySW5mbxIRCglwbGF5ZXJfaWQYASAB",
+            "KA0SFAoMZGlzcGxheV9uYW1lGAIgASgJEh0KBHJvbGUYAyABKA4yDy5mcHMu",
+            "UGxheWVyUm9sZRIUCgxjaGFyYWN0ZXJfaWQYBCABKA0SGgoSaGFzX3BlbmRp",
+            "bmdfY2hhbmdlGAUgASgIEiUKDHBlbmRpbmdfcm9sZRgGIAEoDjIPLmZwcy5Q",
+            "bGF5ZXJSb2xlEhwKFHBlbmRpbmdfY2hhcmFjdGVyX2lkGAcgASgNIm0KC1Jv",
+            "b21TdW1tYXJ5Eg8KB3Jvb21faWQYASABKA0SDAoEbmFtZRgCIAEoCRIUCgxt",
+            "ZW1iZXJfY291bnQYAyABKA0SFAoMcGxheWVyX2NvdW50GAQgASgNEhMKC21h",
+            "eF9wbGF5ZXJzGAUgASgNImAKCFJvb21JbmZvEg8KB3Jvb21faWQYASABKA0S",
+            "DAoEbmFtZRgCIAEoCRITCgttYXhfcGxheWVycxgDIAEoDRIgCgdwbGF5ZXJz",
+            "GAQgAygLMg8uZnBzLlBsYXllckluZm8iDQoLUmVxUm9vbUxpc3QiLgoLUmVz",
+            "Um9vbUxpc3QSHwoFcm9vbXMYASADKAsyEC5mcHMuUm9vbVN1bW1hcnkiTQoN",
+            "UmVxQ3JlYXRlUm9vbRIRCglyb29tX25hbWUYASABKAkSFAoMZGlzcGxheV9u",
+            "YW1lGAIgASgJEhMKC21heF9wbGF5ZXJzGAMgASgNIqQBCg1SZXNDcmVhdGVS",
+            "b29tEh8KBnJlc3VsdBgBIAEoDjIPLmZwcy5Sb29tUmVzdWx0EhsKBHJvb20Y",
+            "AiABKAsyDS5mcHMuUm9vbUluZm8SFgoOeW91cl9wbGF5ZXJfaWQYAyABKA0S",
+            "HgoFbWF0Y2gYBCABKAsyDy5mcHMuTWF0Y2hTdGF0ZRIdCgRnYW1lGAUgASgL",
+            "Mg8uZnBzLkdhbWVDb25maWciNAoLUmVxSm9pblJvb20SDwoHcm9vbV9pZBgB",
+            "IAEoDRIUCgxkaXNwbGF5X25hbWUYAiABKAkiyQEKC1Jlc0pvaW5Sb29tEh8K",
+            "BnJlc3VsdBgBIAEoDjIPLmZwcy5Sb29tUmVzdWx0EhsKBHJvb20YAiABKAsy",
+            "DS5mcHMuUm9vbUluZm8SFgoOeW91cl9wbGF5ZXJfaWQYAyABKA0SJQoLcmVj",
+            "ZW50X2NoYXQYBCADKAsyEC5mcHMuQ2hhdE1lc3NhZ2USHgoFbWF0Y2gYBSAB",
+            "KAsyDy5mcHMuTWF0Y2hTdGF0ZRIdCgRnYW1lGAYgASgLMg8uZnBzLkdhbWVD",
+            "b25maWciDgoMUmVxTGVhdmVSb29tIi8KDFJlc0xlYXZlUm9vbRIfCgZyZXN1",
+            "bHQYASABKA4yDy5mcHMuUm9vbVJlc3VsdCJHChBSZXFTZXRMb2JieVN0YXRl",
+            "Eh0KBHJvbGUYASABKA4yDy5mcHMuUGxheWVyUm9sZRIUCgxjaGFyYWN0ZXJf",
+            "aWQYAiABKA0iUQoQUmVzU2V0TG9iYnlTdGF0ZRIfCgZyZXN1bHQYASABKA4y",
+            "Dy5mcHMuUm9vbVJlc3VsdBIcCgN5b3UYAiABKAsyDy5mcHMuUGxheWVySW5m",
+            "byJEChBSZXNFbnRlclJvb21QdXNoEg8KB3Jvb21faWQYASABKA0SHwoGcGxh",
+            "eWVyGAIgASgLMg8uZnBzLlBsYXllckluZm8iNgoQUmVzTGVhdmVSb29tUHVz",
+            "aBIPCgdyb29tX2lkGAEgASgNEhEKCXBsYXllcl9pZBgCIAEoDSJFChFSZXNM",
+            "b2JieVN0YXRlUHVzaBIPCgdyb29tX2lkGAEgASgNEh8KBnBsYXllchgCIAEo",
+            "CzIPLmZwcy5QbGF5ZXJJbmZvIjIKD1Jlc1Jvb21MaXN0UHVzaBIfCgVyb29t",
+            "cxgBIAMoCzIQLmZwcy5Sb29tU3VtbWFyeSr4AQoKUm9vbVJlc3VsdBILCgdS",
+            "T09NX09LEAASEgoOUk9PTV9OT1RfRk9VTkQQARINCglST09NX0ZVTEwQAhIV",
+            "ChFST09NX1BMQVlFUlNfRlVMTBADEhgKFFJPT01fQUxSRUFEWV9JTl9ST09N",
+            "EAQSFAoQUk9PTV9OT1RfSU5fUk9PTRAFEhoKFlJPT01fSU5WQUxJRF9ST09N",
+            "X05BTUUQBhIdChlST09NX0lOVkFMSURfRElTUExBWV9OQU1FEAcSHAoYUk9P",
+            "TV9JTlZBTElEX01BWF9QTEFZRVJTEAgSGgoWUk9PTV9JTlZBTElEX0NIQVJB",
+            "Q1RFUhAJKjEKClBsYXllclJvbGUSEgoOUk9MRV9TUEVDVEFUT1IQABIPCgtS",
+            "T0xFX1BMQVlFUhABQhFIAaoCDEZwcy5Qcm90b2NvbGIGcHJvdG8z"));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
-          new pbr::FileDescriptor[] { global::Fps.Protocol.ChatReflection.Descriptor, },
+          new pbr::FileDescriptor[] { global::Fps.Protocol.ChatReflection.Descriptor, global::Fps.Protocol.GameplayReflection.Descriptor, global::Fps.Protocol.MatchReflection.Descriptor, },
           new pbr::GeneratedClrTypeInfo(new[] {typeof(global::Fps.Protocol.RoomResult), typeof(global::Fps.Protocol.PlayerRole), }, null, new pbr::GeneratedClrTypeInfo[] {
-            new pbr::GeneratedClrTypeInfo(typeof(global::Fps.Protocol.PlayerInfo), global::Fps.Protocol.PlayerInfo.Parser, new[]{ "PlayerId", "DisplayName", "Role", "CharacterId" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Fps.Protocol.PlayerInfo), global::Fps.Protocol.PlayerInfo.Parser, new[]{ "PlayerId", "DisplayName", "Role", "CharacterId", "HasPendingChange", "PendingRole", "PendingCharacterId" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Fps.Protocol.RoomSummary), global::Fps.Protocol.RoomSummary.Parser, new[]{ "RoomId", "Name", "MemberCount", "PlayerCount", "MaxPlayers" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Fps.Protocol.RoomInfo), global::Fps.Protocol.RoomInfo.Parser, new[]{ "RoomId", "Name", "MaxPlayers", "Players" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Fps.Protocol.ReqRoomList), global::Fps.Protocol.ReqRoomList.Parser, null, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Fps.Protocol.ResRoomList), global::Fps.Protocol.ResRoomList.Parser, new[]{ "Rooms" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Fps.Protocol.ReqCreateRoom), global::Fps.Protocol.ReqCreateRoom.Parser, new[]{ "RoomName", "DisplayName", "MaxPlayers" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Fps.Protocol.ResCreateRoom), global::Fps.Protocol.ResCreateRoom.Parser, new[]{ "Result", "Room", "YourPlayerId" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Fps.Protocol.ResCreateRoom), global::Fps.Protocol.ResCreateRoom.Parser, new[]{ "Result", "Room", "YourPlayerId", "Match", "Game" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Fps.Protocol.ReqJoinRoom), global::Fps.Protocol.ReqJoinRoom.Parser, new[]{ "RoomId", "DisplayName" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Fps.Protocol.ResJoinRoom), global::Fps.Protocol.ResJoinRoom.Parser, new[]{ "Result", "Room", "YourPlayerId", "RecentChat" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Fps.Protocol.ResJoinRoom), global::Fps.Protocol.ResJoinRoom.Parser, new[]{ "Result", "Room", "YourPlayerId", "RecentChat", "Match", "Game" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Fps.Protocol.ReqLeaveRoom), global::Fps.Protocol.ReqLeaveRoom.Parser, null, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Fps.Protocol.ResLeaveRoom), global::Fps.Protocol.ResLeaveRoom.Parser, new[]{ "Result" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Fps.Protocol.ReqSetLobbyState), global::Fps.Protocol.ReqSetLobbyState.Parser, new[]{ "Role", "CharacterId" }, null, null, null, null),
@@ -118,7 +123,7 @@ namespace Fps.Protocol {
     [pbr::OriginalName("ROOM_INVALID_DISPLAY_NAME")] RoomInvalidDisplayName = 7,
     [pbr::OriginalName("ROOM_INVALID_MAX_PLAYERS")] RoomInvalidMaxPlayers = 8,
     /// <summary>
-    /// Player role needs character_id != 0.
+    /// Player role needs a known character_id (1-3), or the role is unknown.
     /// </summary>
     [pbr::OriginalName("ROOM_INVALID_CHARACTER")] RoomInvalidCharacter = 9,
   }
@@ -169,6 +174,9 @@ namespace Fps.Protocol {
       displayName_ = other.displayName_;
       role_ = other.role_;
       characterId_ = other.characterId_;
+      hasPendingChange_ = other.hasPendingChange_;
+      pendingRole_ = other.pendingRole_;
+      pendingCharacterId_ = other.pendingCharacterId_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -229,6 +237,46 @@ namespace Fps.Protocol {
       }
     }
 
+    /// <summary>Field number for the "has_pending_change" field.</summary>
+    public const int HasPendingChangeFieldNumber = 5;
+    private bool hasPendingChange_;
+    /// <summary>
+    /// A change requested while the character was alive (ONGOING only), applied on death
+    /// or when ONGOING ends. pending_character_id is 0 when pending_role is ROLE_SPECTATOR.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool HasPendingChange {
+      get { return hasPendingChange_; }
+      set {
+        hasPendingChange_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "pending_role" field.</summary>
+    public const int PendingRoleFieldNumber = 6;
+    private global::Fps.Protocol.PlayerRole pendingRole_ = global::Fps.Protocol.PlayerRole.RoleSpectator;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Fps.Protocol.PlayerRole PendingRole {
+      get { return pendingRole_; }
+      set {
+        pendingRole_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "pending_character_id" field.</summary>
+    public const int PendingCharacterIdFieldNumber = 7;
+    private uint pendingCharacterId_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public uint PendingCharacterId {
+      get { return pendingCharacterId_; }
+      set {
+        pendingCharacterId_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -248,6 +296,9 @@ namespace Fps.Protocol {
       if (DisplayName != other.DisplayName) return false;
       if (Role != other.Role) return false;
       if (CharacterId != other.CharacterId) return false;
+      if (HasPendingChange != other.HasPendingChange) return false;
+      if (PendingRole != other.PendingRole) return false;
+      if (PendingCharacterId != other.PendingCharacterId) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -259,6 +310,9 @@ namespace Fps.Protocol {
       if (DisplayName.Length != 0) hash ^= DisplayName.GetHashCode();
       if (Role != global::Fps.Protocol.PlayerRole.RoleSpectator) hash ^= Role.GetHashCode();
       if (CharacterId != 0) hash ^= CharacterId.GetHashCode();
+      if (HasPendingChange != false) hash ^= HasPendingChange.GetHashCode();
+      if (PendingRole != global::Fps.Protocol.PlayerRole.RoleSpectator) hash ^= PendingRole.GetHashCode();
+      if (PendingCharacterId != 0) hash ^= PendingCharacterId.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -293,6 +347,18 @@ namespace Fps.Protocol {
         output.WriteRawTag(32);
         output.WriteUInt32(CharacterId);
       }
+      if (HasPendingChange != false) {
+        output.WriteRawTag(40);
+        output.WriteBool(HasPendingChange);
+      }
+      if (PendingRole != global::Fps.Protocol.PlayerRole.RoleSpectator) {
+        output.WriteRawTag(48);
+        output.WriteEnum((int) PendingRole);
+      }
+      if (PendingCharacterId != 0) {
+        output.WriteRawTag(56);
+        output.WriteUInt32(PendingCharacterId);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -319,6 +385,18 @@ namespace Fps.Protocol {
         output.WriteRawTag(32);
         output.WriteUInt32(CharacterId);
       }
+      if (HasPendingChange != false) {
+        output.WriteRawTag(40);
+        output.WriteBool(HasPendingChange);
+      }
+      if (PendingRole != global::Fps.Protocol.PlayerRole.RoleSpectator) {
+        output.WriteRawTag(48);
+        output.WriteEnum((int) PendingRole);
+      }
+      if (PendingCharacterId != 0) {
+        output.WriteRawTag(56);
+        output.WriteUInt32(PendingCharacterId);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -340,6 +418,15 @@ namespace Fps.Protocol {
       }
       if (CharacterId != 0) {
         size += 1 + pb::CodedOutputStream.ComputeUInt32Size(CharacterId);
+      }
+      if (HasPendingChange != false) {
+        size += 1 + 1;
+      }
+      if (PendingRole != global::Fps.Protocol.PlayerRole.RoleSpectator) {
+        size += 1 + pb::CodedOutputStream.ComputeEnumSize((int) PendingRole);
+      }
+      if (PendingCharacterId != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeUInt32Size(PendingCharacterId);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -364,6 +451,15 @@ namespace Fps.Protocol {
       }
       if (other.CharacterId != 0) {
         CharacterId = other.CharacterId;
+      }
+      if (other.HasPendingChange != false) {
+        HasPendingChange = other.HasPendingChange;
+      }
+      if (other.PendingRole != global::Fps.Protocol.PlayerRole.RoleSpectator) {
+        PendingRole = other.PendingRole;
+      }
+      if (other.PendingCharacterId != 0) {
+        PendingCharacterId = other.PendingCharacterId;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -396,6 +492,18 @@ namespace Fps.Protocol {
             CharacterId = input.ReadUInt32();
             break;
           }
+          case 40: {
+            HasPendingChange = input.ReadBool();
+            break;
+          }
+          case 48: {
+            PendingRole = (global::Fps.Protocol.PlayerRole) input.ReadEnum();
+            break;
+          }
+          case 56: {
+            PendingCharacterId = input.ReadUInt32();
+            break;
+          }
         }
       }
     #endif
@@ -425,6 +533,18 @@ namespace Fps.Protocol {
           }
           case 32: {
             CharacterId = input.ReadUInt32();
+            break;
+          }
+          case 40: {
+            HasPendingChange = input.ReadBool();
+            break;
+          }
+          case 48: {
+            PendingRole = (global::Fps.Protocol.PlayerRole) input.ReadEnum();
+            break;
+          }
+          case 56: {
+            PendingCharacterId = input.ReadUInt32();
             break;
           }
         }
@@ -1714,6 +1834,8 @@ namespace Fps.Protocol {
       result_ = other.result_;
       room_ = other.room_ != null ? other.room_.Clone() : null;
       yourPlayerId_ = other.yourPlayerId_;
+      match_ = other.match_ != null ? other.match_.Clone() : null;
+      game_ = other.game_ != null ? other.game_.Clone() : null;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -1765,6 +1887,36 @@ namespace Fps.Protocol {
       }
     }
 
+    /// <summary>Field number for the "match" field.</summary>
+    public const int MatchFieldNumber = 4;
+    private global::Fps.Protocol.MatchState match_;
+    /// <summary>
+    /// Set when result == ROOM_OK. The new room starts in STARTING.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Fps.Protocol.MatchState Match {
+      get { return match_; }
+      set {
+        match_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "game" field.</summary>
+    public const int GameFieldNumber = 5;
+    private global::Fps.Protocol.GameConfig game_;
+    /// <summary>
+    /// Set when result == ROOM_OK.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Fps.Protocol.GameConfig Game {
+      get { return game_; }
+      set {
+        game_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -1783,6 +1935,8 @@ namespace Fps.Protocol {
       if (Result != other.Result) return false;
       if (!object.Equals(Room, other.Room)) return false;
       if (YourPlayerId != other.YourPlayerId) return false;
+      if (!object.Equals(Match, other.Match)) return false;
+      if (!object.Equals(Game, other.Game)) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -1793,6 +1947,8 @@ namespace Fps.Protocol {
       if (Result != global::Fps.Protocol.RoomResult.RoomOk) hash ^= Result.GetHashCode();
       if (room_ != null) hash ^= Room.GetHashCode();
       if (YourPlayerId != 0) hash ^= YourPlayerId.GetHashCode();
+      if (match_ != null) hash ^= Match.GetHashCode();
+      if (game_ != null) hash ^= Game.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -1823,6 +1979,14 @@ namespace Fps.Protocol {
         output.WriteRawTag(24);
         output.WriteUInt32(YourPlayerId);
       }
+      if (match_ != null) {
+        output.WriteRawTag(34);
+        output.WriteMessage(Match);
+      }
+      if (game_ != null) {
+        output.WriteRawTag(42);
+        output.WriteMessage(Game);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -1845,6 +2009,14 @@ namespace Fps.Protocol {
         output.WriteRawTag(24);
         output.WriteUInt32(YourPlayerId);
       }
+      if (match_ != null) {
+        output.WriteRawTag(34);
+        output.WriteMessage(Match);
+      }
+      if (game_ != null) {
+        output.WriteRawTag(42);
+        output.WriteMessage(Game);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -1863,6 +2035,12 @@ namespace Fps.Protocol {
       }
       if (YourPlayerId != 0) {
         size += 1 + pb::CodedOutputStream.ComputeUInt32Size(YourPlayerId);
+      }
+      if (match_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(Match);
+      }
+      if (game_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(Game);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -1887,6 +2065,18 @@ namespace Fps.Protocol {
       }
       if (other.YourPlayerId != 0) {
         YourPlayerId = other.YourPlayerId;
+      }
+      if (other.match_ != null) {
+        if (match_ == null) {
+          Match = new global::Fps.Protocol.MatchState();
+        }
+        Match.MergeFrom(other.Match);
+      }
+      if (other.game_ != null) {
+        if (game_ == null) {
+          Game = new global::Fps.Protocol.GameConfig();
+        }
+        Game.MergeFrom(other.Game);
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -1918,6 +2108,20 @@ namespace Fps.Protocol {
             YourPlayerId = input.ReadUInt32();
             break;
           }
+          case 34: {
+            if (match_ == null) {
+              Match = new global::Fps.Protocol.MatchState();
+            }
+            input.ReadMessage(Match);
+            break;
+          }
+          case 42: {
+            if (game_ == null) {
+              Game = new global::Fps.Protocol.GameConfig();
+            }
+            input.ReadMessage(Game);
+            break;
+          }
         }
       }
     #endif
@@ -1946,6 +2150,20 @@ namespace Fps.Protocol {
           }
           case 24: {
             YourPlayerId = input.ReadUInt32();
+            break;
+          }
+          case 34: {
+            if (match_ == null) {
+              Match = new global::Fps.Protocol.MatchState();
+            }
+            input.ReadMessage(Match);
+            break;
+          }
+          case 42: {
+            if (game_ == null) {
+              Game = new global::Fps.Protocol.GameConfig();
+            }
+            input.ReadMessage(Game);
             break;
           }
         }
@@ -2225,6 +2443,8 @@ namespace Fps.Protocol {
       room_ = other.room_ != null ? other.room_.Clone() : null;
       yourPlayerId_ = other.yourPlayerId_;
       recentChat_ = other.recentChat_.Clone();
+      match_ = other.match_ != null ? other.match_.Clone() : null;
+      game_ = other.game_ != null ? other.game_.Clone() : null;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -2282,12 +2502,42 @@ namespace Fps.Protocol {
         = pb::FieldCodec.ForMessage(34, global::Fps.Protocol.ChatMessage.Parser);
     private readonly pbc::RepeatedField<global::Fps.Protocol.ChatMessage> recentChat_ = new pbc::RepeatedField<global::Fps.Protocol.ChatMessage>();
     /// <summary>
-    /// Last messages of the room (max 20), oldest first.
+    /// Last messages of the room (chat.history_size), oldest first.
     /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Fps.Protocol.ChatMessage> RecentChat {
       get { return recentChat_; }
+    }
+
+    /// <summary>Field number for the "match" field.</summary>
+    public const int MatchFieldNumber = 5;
+    private global::Fps.Protocol.MatchState match_;
+    /// <summary>
+    /// Set when result == ROOM_OK. Living players arrive with the next snapshot.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Fps.Protocol.MatchState Match {
+      get { return match_; }
+      set {
+        match_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "game" field.</summary>
+    public const int GameFieldNumber = 6;
+    private global::Fps.Protocol.GameConfig game_;
+    /// <summary>
+    /// Set when result == ROOM_OK.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Fps.Protocol.GameConfig Game {
+      get { return game_; }
+      set {
+        game_ = value;
+      }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -2309,6 +2559,8 @@ namespace Fps.Protocol {
       if (!object.Equals(Room, other.Room)) return false;
       if (YourPlayerId != other.YourPlayerId) return false;
       if(!recentChat_.Equals(other.recentChat_)) return false;
+      if (!object.Equals(Match, other.Match)) return false;
+      if (!object.Equals(Game, other.Game)) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -2320,6 +2572,8 @@ namespace Fps.Protocol {
       if (room_ != null) hash ^= Room.GetHashCode();
       if (YourPlayerId != 0) hash ^= YourPlayerId.GetHashCode();
       hash ^= recentChat_.GetHashCode();
+      if (match_ != null) hash ^= Match.GetHashCode();
+      if (game_ != null) hash ^= Game.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -2351,6 +2605,14 @@ namespace Fps.Protocol {
         output.WriteUInt32(YourPlayerId);
       }
       recentChat_.WriteTo(output, _repeated_recentChat_codec);
+      if (match_ != null) {
+        output.WriteRawTag(42);
+        output.WriteMessage(Match);
+      }
+      if (game_ != null) {
+        output.WriteRawTag(50);
+        output.WriteMessage(Game);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -2374,6 +2636,14 @@ namespace Fps.Protocol {
         output.WriteUInt32(YourPlayerId);
       }
       recentChat_.WriteTo(ref output, _repeated_recentChat_codec);
+      if (match_ != null) {
+        output.WriteRawTag(42);
+        output.WriteMessage(Match);
+      }
+      if (game_ != null) {
+        output.WriteRawTag(50);
+        output.WriteMessage(Game);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -2394,6 +2664,12 @@ namespace Fps.Protocol {
         size += 1 + pb::CodedOutputStream.ComputeUInt32Size(YourPlayerId);
       }
       size += recentChat_.CalculateSize(_repeated_recentChat_codec);
+      if (match_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(Match);
+      }
+      if (game_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(Game);
+      }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
       }
@@ -2419,6 +2695,18 @@ namespace Fps.Protocol {
         YourPlayerId = other.YourPlayerId;
       }
       recentChat_.Add(other.recentChat_);
+      if (other.match_ != null) {
+        if (match_ == null) {
+          Match = new global::Fps.Protocol.MatchState();
+        }
+        Match.MergeFrom(other.Match);
+      }
+      if (other.game_ != null) {
+        if (game_ == null) {
+          Game = new global::Fps.Protocol.GameConfig();
+        }
+        Game.MergeFrom(other.Game);
+      }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
 
@@ -2453,6 +2741,20 @@ namespace Fps.Protocol {
             recentChat_.AddEntriesFrom(input, _repeated_recentChat_codec);
             break;
           }
+          case 42: {
+            if (match_ == null) {
+              Match = new global::Fps.Protocol.MatchState();
+            }
+            input.ReadMessage(Match);
+            break;
+          }
+          case 50: {
+            if (game_ == null) {
+              Game = new global::Fps.Protocol.GameConfig();
+            }
+            input.ReadMessage(Game);
+            break;
+          }
         }
       }
     #endif
@@ -2485,6 +2787,20 @@ namespace Fps.Protocol {
           }
           case 34: {
             recentChat_.AddEntriesFrom(ref input, _repeated_recentChat_codec);
+            break;
+          }
+          case 42: {
+            if (match_ == null) {
+              Match = new global::Fps.Protocol.MatchState();
+            }
+            input.ReadMessage(Match);
+            break;
+          }
+          case 50: {
+            if (game_ == null) {
+              Game = new global::Fps.Protocol.GameConfig();
+            }
+            input.ReadMessage(Game);
             break;
           }
         }
@@ -2837,7 +3153,9 @@ namespace Fps.Protocol {
 
   /// <summary>
   /// Spectate (role = ROLE_SPECTATOR, character_id ignored) or play with a character.
-  /// Calling it again as a player changes the character.
+  /// Calling it again as a player changes the character. While the sender's character is
+  /// alive (ONGOING) the change is stored as pending (see PlayerInfo); max_players is
+  /// checked now, and a pending player -> spectator keeps its slot until applied.
   /// </summary>
   public sealed partial class ReqSetLobbyState : pb::IMessage<ReqSetLobbyState>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -3771,7 +4089,7 @@ namespace Fps.Protocol {
   }
 
   /// <summary>
-  /// Room topic: a member changed role or character.
+  /// Room topic: a member changed role or character, or got/lost a pending change.
   /// </summary>
   public sealed partial class ResLobbyStatePush : pb::IMessage<ResLobbyStatePush>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE

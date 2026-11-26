@@ -27,19 +27,20 @@ namespace Fps.Protocol {
             "CgttYXRjaC5wcm90bxIDZnBzIo0BChBNYXRjaFJlc3VsdEVudHJ5EhEKCXBs",
             "YXllcl9pZBgBIAEoDRIUCgxkaXNwbGF5X25hbWUYAiABKAkSFAoMY2hhcmFj",
             "dGVyX2lkGAMgASgNEg0KBWtpbGxzGAQgASgNEg4KBmRlYXRocxgFIAEoDRIN",
-            "CgVzY29yZRgGIAEoBRIMCgRyYW5rGAcgASgNIn4KCk1hdGNoU3RhdGUSHgoF",
-            "cGhhc2UYASABKA4yDy5mcHMuTWF0Y2hQaGFzZRIUCgxyZW1haW5pbmdfbXMY",
-            "AiABKA0SJgoHcmVzdWx0cxgEIAMoCzIVLmZwcy5NYXRjaFJlc3VsdEVudHJ5",
-            "SgQIAxAEUgxtYXRjaF9udW1iZXIiRAoRUmVzTWF0Y2hTdGF0ZVB1c2gSDwoH",
-            "cm9vbV9pZBgBIAEoDRIeCgVzdGF0ZRgCIAEoCzIPLmZwcy5NYXRjaFN0YXRl",
-            "Kl4KCk1hdGNoUGhhc2USFQoRUEhBU0VfVU5TUEVDSUZJRUQQABISCg5QSEFT",
-            "RV9TVEFSVElORxABEhEKDVBIQVNFX09OR09JTkcQAhISCg5QSEFTRV9GSU5J",
-            "U0hFRBADQhFIAaoCDEZwcy5Qcm90b2NvbGIGcHJvdG8z"));
+            "CgVzY29yZRgGIAEoBRIMCgRyYW5rGAcgASgNIpIBCgpNYXRjaFN0YXRlEh4K",
+            "BXBoYXNlGAEgASgOMg8uZnBzLk1hdGNoUGhhc2USFAoMcmVtYWluaW5nX21z",
+            "GAIgASgNEiYKB3Jlc3VsdHMYBCADKAsyFS5mcHMuTWF0Y2hSZXN1bHRFbnRy",
+            "eRISCgpzZW50X2F0X21zGAUgASgDSgQIAxAEUgxtYXRjaF9udW1iZXIiRAoR",
+            "UmVzTWF0Y2hTdGF0ZVB1c2gSDwoHcm9vbV9pZBgBIAEoDRIeCgVzdGF0ZRgC",
+            "IAEoCzIPLmZwcy5NYXRjaFN0YXRlKl4KCk1hdGNoUGhhc2USFQoRUEhBU0Vf",
+            "VU5TUEVDSUZJRUQQABISCg5QSEFTRV9TVEFSVElORxABEhEKDVBIQVNFX09O",
+            "R09JTkcQAhISCg5QSEFTRV9GSU5JU0hFRBADQhFIAaoCDEZwcy5Qcm90b2Nv",
+            "bGIGcHJvdG8z"));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { },
           new pbr::GeneratedClrTypeInfo(new[] {typeof(global::Fps.Protocol.MatchPhase), }, null, new pbr::GeneratedClrTypeInfo[] {
             new pbr::GeneratedClrTypeInfo(typeof(global::Fps.Protocol.MatchResultEntry), global::Fps.Protocol.MatchResultEntry.Parser, new[]{ "PlayerId", "DisplayName", "CharacterId", "Kills", "Deaths", "Score", "Rank" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Fps.Protocol.MatchState), global::Fps.Protocol.MatchState.Parser, new[]{ "Phase", "RemainingMs", "Results" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Fps.Protocol.MatchState), global::Fps.Protocol.MatchState.Parser, new[]{ "Phase", "RemainingMs", "Results", "SentAtMs" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Fps.Protocol.ResMatchStatePush), global::Fps.Protocol.ResMatchStatePush.Parser, new[]{ "RoomId", "State" }, null, null, null, null)
           }));
     }
@@ -514,6 +515,7 @@ namespace Fps.Protocol {
       phase_ = other.phase_;
       remainingMs_ = other.remainingMs_;
       results_ = other.results_.Clone();
+      sentAtMs_ = other.sentAtMs_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -564,6 +566,21 @@ namespace Fps.Protocol {
       get { return results_; }
     }
 
+    /// <summary>Field number for the "sent_at_ms" field.</summary>
+    public const int SentAtMsFieldNumber = 5;
+    private long sentAtMs_;
+    /// <summary>
+    /// Server wall clock (Unix ms) when this state was built. Never decreases within a room
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public long SentAtMs {
+      get { return sentAtMs_; }
+      set {
+        sentAtMs_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -582,6 +599,7 @@ namespace Fps.Protocol {
       if (Phase != other.Phase) return false;
       if (RemainingMs != other.RemainingMs) return false;
       if(!results_.Equals(other.results_)) return false;
+      if (SentAtMs != other.SentAtMs) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -592,6 +610,7 @@ namespace Fps.Protocol {
       if (Phase != global::Fps.Protocol.MatchPhase.PhaseUnspecified) hash ^= Phase.GetHashCode();
       if (RemainingMs != 0) hash ^= RemainingMs.GetHashCode();
       hash ^= results_.GetHashCode();
+      if (SentAtMs != 0L) hash ^= SentAtMs.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -619,6 +638,10 @@ namespace Fps.Protocol {
         output.WriteUInt32(RemainingMs);
       }
       results_.WriteTo(output, _repeated_results_codec);
+      if (SentAtMs != 0L) {
+        output.WriteRawTag(40);
+        output.WriteInt64(SentAtMs);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -638,6 +661,10 @@ namespace Fps.Protocol {
         output.WriteUInt32(RemainingMs);
       }
       results_.WriteTo(ref output, _repeated_results_codec);
+      if (SentAtMs != 0L) {
+        output.WriteRawTag(40);
+        output.WriteInt64(SentAtMs);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -655,6 +682,9 @@ namespace Fps.Protocol {
         size += 1 + pb::CodedOutputStream.ComputeUInt32Size(RemainingMs);
       }
       size += results_.CalculateSize(_repeated_results_codec);
+      if (SentAtMs != 0L) {
+        size += 1 + pb::CodedOutputStream.ComputeInt64Size(SentAtMs);
+      }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
       }
@@ -674,6 +704,9 @@ namespace Fps.Protocol {
         RemainingMs = other.RemainingMs;
       }
       results_.Add(other.results_);
+      if (other.SentAtMs != 0L) {
+        SentAtMs = other.SentAtMs;
+      }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
 
@@ -701,6 +734,10 @@ namespace Fps.Protocol {
             results_.AddEntriesFrom(input, _repeated_results_codec);
             break;
           }
+          case 40: {
+            SentAtMs = input.ReadInt64();
+            break;
+          }
         }
       }
     #endif
@@ -726,6 +763,10 @@ namespace Fps.Protocol {
           }
           case 34: {
             results_.AddEntriesFrom(ref input, _repeated_results_codec);
+            break;
+          }
+          case 40: {
+            SentAtMs = input.ReadInt64();
             break;
           }
         }

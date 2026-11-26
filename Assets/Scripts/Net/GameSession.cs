@@ -137,13 +137,15 @@ namespace Fps.Net
         }
 
         /// <summary>
-        /// Is <paramref name="a"/> newer than <paramref name="b"/>? The reply and a push received while
-        /// joining are at most one phase apart, so the one in the phase that follows the other's in the
-        /// loop (STARTING → ONGOING → FINISHED → STARTING) is newer; in the same phase, the one with
-        /// less time left.
+        /// Is <paramref name="a"/> newer than <paramref name="b"/> (U8, A42)? 1) The server's timestamp:
+        /// the larger <c>sent_at_ms</c> is newer; 0 means unknown (an older server), so this step is
+        /// skipped unless both are set and differ. 2) Phase order: the reply and a push received while
+        /// joining are at most one phase apart, so the one whose phase follows the other's in the loop
+        /// (STARTING → ONGOING → FINISHED → STARTING) is newer. 3) Same phase: less time left is newer.
         /// </summary>
         private static bool IsNewer(MatchState a, MatchState b)
         {
+            if (a.SentAtMs > 0 && b.SentAtMs > 0 && a.SentAtMs != b.SentAtMs) return a.SentAtMs > b.SentAtMs;
             if (a.Phase == b.Phase) return a.RemainingMs < b.RemainingMs;
             return a.Phase == NextPhase(b.Phase);
         }

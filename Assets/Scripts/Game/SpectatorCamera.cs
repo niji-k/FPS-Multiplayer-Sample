@@ -8,6 +8,8 @@ namespace Fps.Game
     /// Spectator camera (C9, A17) for STARTING, FINISHED, spectators and dead players.
     /// Free-fly: WASD, mouse look, Space/E up, Ctrl/Q down, Shift faster.
     /// Tab or LMB: follow the next living player (third person); after the last one, back to free-fly.
+    /// A dead player (U7) gets no free-fly: the camera follows the killer or stays where you died,
+    /// the mouse still looks around, Tab/LMB still cycles, and Space is left for respawning.
     /// </summary>
     public sealed class SpectatorCamera
     {
@@ -39,7 +41,8 @@ namespace Fps.Game
         }
 
         /// <param name="targets">Living players that can be followed, by id (ordered by id).</param>
-        public void Tick(Camera cam, bool inputEnabled, SortedDictionary<uint, Transform> targets)
+        /// <param name="freeFly">False while dead and waiting to respawn: no flying.</param>
+        public void Tick(Camera cam, bool inputEnabled, SortedDictionary<uint, Transform> targets, bool freeFly = true)
         {
             var keyboard = Keyboard.current;
             var mouse = Mouse.current;
@@ -67,7 +70,7 @@ namespace Fps.Game
                 return;
             }
 
-            if (input)
+            if (input && freeFly)
             {
                 Vector3 move = Vector3.zero;
                 if (keyboard.wKey.isPressed) move += Vector3.forward;

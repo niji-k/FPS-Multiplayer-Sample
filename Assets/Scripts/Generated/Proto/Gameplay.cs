@@ -41,19 +41,20 @@ namespace Fps.Protocol {
             "ASgCEg0KBXBpdGNoGAMgASgCEhsKCHZlbG9jaXR5GAQgASgLMgkuZnBzLlZl",
             "YzMSCwoDc2VxGAUgASgNIlQKB1JlcUZpcmUSGQoGb3JpZ2luGAEgASgLMgku",
             "ZnBzLlZlYzMSHAoJZGlyZWN0aW9uGAIgASgLMgkuZnBzLlZlYzMSEAoIc2hv",
-            "dF9zZXEYAyABKA0iCwoJUmVxUmVsb2FkIlMKD1Jlc1NuYXBzaG90UHVzaBIP",
-            "Cgdyb29tX2lkGAEgASgNEgwKBHRpY2sYAiABKA0SIQoHcGxheWVycxgDIAMo",
-            "CzIQLmZwcy5QbGF5ZXJTdGF0ZSJBCgxSZXNTcGF3blB1c2gSDwoHcm9vbV9p",
-            "ZBgBIAEoDRIgCgZwbGF5ZXIYAiABKAsyEC5mcHMuUGxheWVyU3RhdGUijwEK",
-            "DVJlc0J1bGxldFB1c2gSDwoHcm9vbV9pZBgBIAEoDRIRCglidWxsZXRfaWQY",
-            "AiABKA0SEAoIb3duZXJfaWQYAyABKA0SGQoGb3JpZ2luGAQgASgLMgkuZnBz",
-            "LlZlYzMSGwoIdmVsb2NpdHkYBSABKAsyCS5mcHMuVmVjMxIQCghzaG90X3Nl",
-            "cRgGIAEoDSJ/CgpSZXNIaXRQdXNoEg8KB3Jvb21faWQYASABKA0SEQoJYnVs",
-            "bGV0X2lkGAIgASgNEhEKCXZpY3RpbV9pZBgDIAEoDRIYCgVwb2ludBgEIAEo",
-            "CzIJLmZwcy5WZWMzEg4KBmRhbWFnZRgFIAEoBRIQCghocF9hZnRlchgGIAEo",
-            "BSJcCgxSZXNEZWF0aFB1c2gSDwoHcm9vbV9pZBgBIAEoDRIRCgl2aWN0aW1f",
-            "aWQYAiABKA0SEQoJa2lsbGVyX2lkGAMgASgNEhUKDXJlc3Bhd25faW5fbXMY",
-            "BCABKA1CEUgBqgIMRnBzLlByb3RvY29sYgZwcm90bzM="));
+            "dF9zZXEYAyABKA0iCwoJUmVxUmVsb2FkIgwKClJlcVJlc3Bhd24iUwoPUmVz",
+            "U25hcHNob3RQdXNoEg8KB3Jvb21faWQYASABKA0SDAoEdGljaxgCIAEoDRIh",
+            "CgdwbGF5ZXJzGAMgAygLMhAuZnBzLlBsYXllclN0YXRlIkEKDFJlc1NwYXdu",
+            "UHVzaBIPCgdyb29tX2lkGAEgASgNEiAKBnBsYXllchgCIAEoCzIQLmZwcy5Q",
+            "bGF5ZXJTdGF0ZSKPAQoNUmVzQnVsbGV0UHVzaBIPCgdyb29tX2lkGAEgASgN",
+            "EhEKCWJ1bGxldF9pZBgCIAEoDRIQCghvd25lcl9pZBgDIAEoDRIZCgZvcmln",
+            "aW4YBCABKAsyCS5mcHMuVmVjMxIbCgh2ZWxvY2l0eRgFIAEoCzIJLmZwcy5W",
+            "ZWMzEhAKCHNob3Rfc2VxGAYgASgNIn8KClJlc0hpdFB1c2gSDwoHcm9vbV9p",
+            "ZBgBIAEoDRIRCglidWxsZXRfaWQYAiABKA0SEQoJdmljdGltX2lkGAMgASgN",
+            "EhgKBXBvaW50GAQgASgLMgkuZnBzLlZlYzMSDgoGZGFtYWdlGAUgASgFEhAK",
+            "CGhwX2FmdGVyGAYgASgFInEKDFJlc0RlYXRoUHVzaBIPCgdyb29tX2lkGAEg",
+            "ASgNEhEKCXZpY3RpbV9pZBgCIAEoDRIRCglraWxsZXJfaWQYAyABKA0SFQoN",
+            "cmVzcGF3bl9pbl9tcxgEIAEoDRITCgtjYW5fcmVzcGF3bhgFIAEoCEIRSAGq",
+            "AgxGcHMuUHJvdG9jb2xiBnByb3RvMw=="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { },
           new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
@@ -64,11 +65,12 @@ namespace Fps.Protocol {
             new pbr::GeneratedClrTypeInfo(typeof(global::Fps.Protocol.ReqMove), global::Fps.Protocol.ReqMove.Parser, new[]{ "Position", "Yaw", "Pitch", "Velocity", "Seq" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Fps.Protocol.ReqFire), global::Fps.Protocol.ReqFire.Parser, new[]{ "Origin", "Direction", "ShotSeq" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Fps.Protocol.ReqReload), global::Fps.Protocol.ReqReload.Parser, null, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Fps.Protocol.ReqRespawn), global::Fps.Protocol.ReqRespawn.Parser, null, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Fps.Protocol.ResSnapshotPush), global::Fps.Protocol.ResSnapshotPush.Parser, new[]{ "RoomId", "Tick", "Players" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Fps.Protocol.ResSpawnPush), global::Fps.Protocol.ResSpawnPush.Parser, new[]{ "RoomId", "Player" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Fps.Protocol.ResBulletPush), global::Fps.Protocol.ResBulletPush.Parser, new[]{ "RoomId", "BulletId", "OwnerId", "Origin", "Velocity", "ShotSeq" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Fps.Protocol.ResHitPush), global::Fps.Protocol.ResHitPush.Parser, new[]{ "RoomId", "BulletId", "VictimId", "Point", "Damage", "HpAfter" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Fps.Protocol.ResDeathPush), global::Fps.Protocol.ResDeathPush.Parser, new[]{ "RoomId", "VictimId", "KillerId", "RespawnInMs" }, null, null, null, null)
+            new pbr::GeneratedClrTypeInfo(typeof(global::Fps.Protocol.ResDeathPush), global::Fps.Protocol.ResDeathPush.Parser, new[]{ "RoomId", "VictimId", "KillerId", "RespawnInMs", "CanRespawn" }, null, null, null, null)
           }));
     }
     #endregion
@@ -905,6 +907,9 @@ namespace Fps.Protocol {
     /// <summary>Field number for the "respawn_ms" field.</summary>
     public const int RespawnMsFieldNumber = 5;
     private uint respawnMs_;
+    /// <summary>
+    /// Minimum time after a death before ReqRespawn is accepted (0 = at once).
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint RespawnMs {
@@ -2480,6 +2485,163 @@ namespace Fps.Protocol {
   }
 
   /// <summary>
+  /// Respawns the sender (ResSpawnPush) if the match is ONGOING, the sender is a player
+  /// (after pending changes), has no live character, and respawn_ms has passed since its
+  /// death. Ignored otherwise.
+  /// </summary>
+  public sealed partial class ReqRespawn : pb::IMessage<ReqRespawn>
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      , pb::IBufferMessage
+  #endif
+  {
+    private static readonly pb::MessageParser<ReqRespawn> _parser = new pb::MessageParser<ReqRespawn>(() => new ReqRespawn());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pb::MessageParser<ReqRespawn> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::Fps.Protocol.GameplayReflection.Descriptor.MessageTypes[7]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public ReqRespawn() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public ReqRespawn(ReqRespawn other) : this() {
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public ReqRespawn Clone() {
+      return new ReqRespawn(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override bool Equals(object other) {
+      return Equals(other as ReqRespawn);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool Equals(ReqRespawn other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void WriteTo(pb::CodedOutputStream output) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      output.WriteRawMessage(this);
+    #else
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(ref output);
+      }
+    }
+    #endif
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int CalculateSize() {
+      int size = 0;
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(ReqRespawn other) {
+      if (other == null) {
+        return;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(pb::CodedInputStream input) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      input.ReadRawMessage(this);
+    #else
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+        }
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+            break;
+        }
+      }
+    }
+    #endif
+
+  }
+
+  /// <summary>
   /// ONGOING only, living players only.
   /// </summary>
   public sealed partial class ResSnapshotPush : pb::IMessage<ResSnapshotPush>
@@ -2496,7 +2658,7 @@ namespace Fps.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Fps.Protocol.GameplayReflection.Descriptor.MessageTypes[7]; }
+      get { return global::Fps.Protocol.GameplayReflection.Descriptor.MessageTypes[8]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -2751,7 +2913,7 @@ namespace Fps.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Fps.Protocol.GameplayReflection.Descriptor.MessageTypes[8]; }
+      get { return global::Fps.Protocol.GameplayReflection.Descriptor.MessageTypes[9]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -2986,7 +3148,7 @@ namespace Fps.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Fps.Protocol.GameplayReflection.Descriptor.MessageTypes[9]; }
+      get { return global::Fps.Protocol.GameplayReflection.Descriptor.MessageTypes[10]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -3384,7 +3546,7 @@ namespace Fps.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Fps.Protocol.GameplayReflection.Descriptor.MessageTypes[10]; }
+      get { return global::Fps.Protocol.GameplayReflection.Descriptor.MessageTypes[11]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -3765,6 +3927,9 @@ namespace Fps.Protocol {
 
   }
 
+  /// <summary>
+  /// No automatic respawn: the victim sends ReqRespawn (U7).
+  /// </summary>
   public sealed partial class ResDeathPush : pb::IMessage<ResDeathPush>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -3779,7 +3944,7 @@ namespace Fps.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Fps.Protocol.GameplayReflection.Descriptor.MessageTypes[11]; }
+      get { return global::Fps.Protocol.GameplayReflection.Descriptor.MessageTypes[12]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -3803,6 +3968,7 @@ namespace Fps.Protocol {
       victimId_ = other.victimId_;
       killerId_ = other.killerId_;
       respawnInMs_ = other.respawnInMs_;
+      canRespawn_ = other.canRespawn_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -3855,7 +4021,7 @@ namespace Fps.Protocol {
     public const int RespawnInMsFieldNumber = 4;
     private uint respawnInMs_;
     /// <summary>
-    /// 0 if the victim will not respawn (became a spectator).
+    /// Minimum wait before ReqRespawn is accepted (0 = now). 0 when can_respawn is false.
     /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -3863,6 +4029,21 @@ namespace Fps.Protocol {
       get { return respawnInMs_; }
       set {
         respawnInMs_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "can_respawn" field.</summary>
+    public const int CanRespawnFieldNumber = 5;
+    private bool canRespawn_;
+    /// <summary>
+    /// False when a pending change made the victim a spectator.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool CanRespawn {
+      get { return canRespawn_; }
+      set {
+        canRespawn_ = value;
       }
     }
 
@@ -3885,6 +4066,7 @@ namespace Fps.Protocol {
       if (VictimId != other.VictimId) return false;
       if (KillerId != other.KillerId) return false;
       if (RespawnInMs != other.RespawnInMs) return false;
+      if (CanRespawn != other.CanRespawn) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -3896,6 +4078,7 @@ namespace Fps.Protocol {
       if (VictimId != 0) hash ^= VictimId.GetHashCode();
       if (KillerId != 0) hash ^= KillerId.GetHashCode();
       if (RespawnInMs != 0) hash ^= RespawnInMs.GetHashCode();
+      if (CanRespawn != false) hash ^= CanRespawn.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -3930,6 +4113,10 @@ namespace Fps.Protocol {
         output.WriteRawTag(32);
         output.WriteUInt32(RespawnInMs);
       }
+      if (CanRespawn != false) {
+        output.WriteRawTag(40);
+        output.WriteBool(CanRespawn);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -3956,6 +4143,10 @@ namespace Fps.Protocol {
         output.WriteRawTag(32);
         output.WriteUInt32(RespawnInMs);
       }
+      if (CanRespawn != false) {
+        output.WriteRawTag(40);
+        output.WriteBool(CanRespawn);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -3977,6 +4168,9 @@ namespace Fps.Protocol {
       }
       if (RespawnInMs != 0) {
         size += 1 + pb::CodedOutputStream.ComputeUInt32Size(RespawnInMs);
+      }
+      if (CanRespawn != false) {
+        size += 1 + 1;
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -4001,6 +4195,9 @@ namespace Fps.Protocol {
       }
       if (other.RespawnInMs != 0) {
         RespawnInMs = other.RespawnInMs;
+      }
+      if (other.CanRespawn != false) {
+        CanRespawn = other.CanRespawn;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -4033,6 +4230,10 @@ namespace Fps.Protocol {
             RespawnInMs = input.ReadUInt32();
             break;
           }
+          case 40: {
+            CanRespawn = input.ReadBool();
+            break;
+          }
         }
       }
     #endif
@@ -4062,6 +4263,10 @@ namespace Fps.Protocol {
           }
           case 32: {
             RespawnInMs = input.ReadUInt32();
+            break;
+          }
+          case 40: {
+            CanRespawn = input.ReadBool();
             break;
           }
         }

@@ -10,8 +10,9 @@ using UnityEngine.UI;
 namespace Fps.Game
 {
     /// <summary>
-    /// The game view of a room (C8–C10). While in a room the arena (built at runtime from the synced
-    /// map, A15) is shown behind the menus, and the room menu becomes an overlay toggled with Esc (A17).
+    /// The game view of a room (C8–C10). Lives in the Game scene, which <see cref="GameScene"/> loads
+    /// additively while you are in a room (C8c, A40). The arena is built at runtime from the synced
+    /// map (A15); MainMenu's room menu is the overlay toggled with Esc (A17).
     /// Follows <see cref="GameSession"/>: phases, spawns, snapshots, bullets, hits, deaths.
     /// Camera: first person while your character lives, otherwise the spectator camera (C9).
     /// FINISHED shows the results panel (C10) until STARTING begins.
@@ -30,9 +31,9 @@ namespace Fps.Game
         private GameSession session;
         private RoomSession rooms;
         private MenuController menu;
+        [SerializeField, Tooltip("The Game scene's camera (first person and spectator).")]
+        private Camera sceneCamera;
         private Camera cam;
-        private Vector3 camHomePosition;
-        private Quaternion camHomeRotation;
 
         private ArenaMap map;
         private Transform mapRoot;
@@ -48,6 +49,11 @@ namespace Fps.Game
         private GameObject backdrop;
         private bool active;
         private int snapshotsWithoutMe;
+        // Manual respawn (U7): set when your character dies during ONGOING.
+        private bool awaitingRespawn;
+        private bool canRespawn;
+        private float respawnAllowedAt;
+        private float nextRespawnRequest;
 
         private void Awake()
         {
@@ -62,7 +68,7 @@ namespace Fps.Game
             menu = FindFirstObjectByType<MenuController>(FindObjectsInactive.Include);
             if (session == null || rooms == null)
             {
-                Debug.LogError("[Game] GameSession/RoomSession missing; gameplay disabled.");
+                Debug.LogWarning("[Game] No GameSession/RoomSession: start Play Mode from MainMenu. Gameplay disabled.");
                 enabled = false;
                 return;
             }
@@ -96,6 +102,9 @@ namespace Fps.Game
         {
             if (Instance != this) return;
             Instance = null;
+            if (backdrop != null) Destroy(backdrop); // It lives under MainMenu's room menu.
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
             if (session == null) return;
             session.Entered -= OnEntered;
             session.Left -= OnLeft;
@@ -112,12 +121,7 @@ namespace Fps.Game
         private void OnEntered()
         {
             active = true;
-            cam = Camera.main;
-            if (cam != null)
-            {
-                camHomePosition = cam.transform.position;
-                camHomeRotation = cam.transform.rotation;
-            }
+            cam = sceneCamera != null ? sceneCamera : Camera.main;
             EnsureMap();
             if (mapRoot != null) mapRoot.gameObject.SetActive(true);
             hud.gameObject.SetActive(true);
@@ -135,7 +139,8 @@ namespace Fps.Game
             if (mapRoot != null) mapRoot.gameObject.SetActive(false);
             hud.HideResults();
             hud.gameObject.SetActive(false);
-            if (cam != null) cam.transform.SetPositionAndRotation(camHomePosition, camHomeRotation);
+            awaitingRespawn = false;
+            if (backdrop != null) { Destroy(backdrop); backdrop = null; }
             OverlayOpen = false;
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
@@ -220,6 +225,7 @@ namespace Fps.Game
         private void ClearCharacters()
         {
             if (local != null && local.Alive) KillLocal(0);
+            awaitingRespawn = false; // Phase change: everyone spawns at the next ONGOING (U3).
             foreach (RemotePlayer r in remotes.Values) Destroy(r.gameObject);
             remotes.Clear();
         }
@@ -240,20 +246,31 @@ namespace Fps.Game
         private void SpawnLocal(PlayerState state)
         {
             local.Spawn(state);
+            awaitingRespawn = false;
             snapshotsWithoutMe = 0;
             // Into the game, unless the player is typing in the overlay.
             if (OverlayOpen && !TypingInUi()) SetOverlay(false);
         }
 
-        private void KillLocal(uint killerId)
+        /// <param name="mayRespawn">ResDeathPush.can_respawn (false: a pending change made you a spectator).</param>
+        /// <param name="waitMs">ResDeathPush.respawn_in_ms: minimum wait before ReqRespawn is accepted.</param>
+        private void KillLocal(uint killerId, bool mayRespawn = true, uint waitMs = 0)
         {
             Vector3 eye = local.Eye;
             float yaw = local.Yaw;
             local.Kill();
+            awaitingRespawn = true;
+            canRespawn = mayRespawn;
+            respawnAllowedAt = Time.unscaledTime + waitMs / 1000f;
+            nextRespawnRequest = 0f;
             spectator.Reset(eye + Vector3.up * 0.5f, yaw, 20f);
-            // Watch the killer (C9); a fall (killer 0) or a missing killer leaves free-fly.
+            // Watch the killer (C9); after a fall (killer 0) the camera stays where you died (U7).
             if (killerId != 0 && remotes.ContainsKey(killerId)) spectator.Follow(killerId);
         }
+
+        /// <summary>Dead in ONGOING and allowed to respawn: no free-fly; Space respawns (U7).</summary>
+        private bool WaitingToRespawn =>
+            awaitingRespawn && canRespawn && !local.Alive && session.Phase == MatchPhase.PhaseOngoing;
 
         private void OnSnapshot(ResSnapshotPush snapshot)
         {
@@ -304,7 +321,7 @@ namespace Fps.Game
         {
             if (death.VictimId == session.MyPlayerId)
             {
-                if (local.Alive) KillLocal(death.KillerId);
+                if (local.Alive) KillLocal(death.KillerId, death.CanRespawn, death.RespawnInMs);
                 return;
             }
             if (remotes.TryGetValue(death.VictimId, out RemotePlayer r))
@@ -341,6 +358,19 @@ namespace Fps.Game
             hud.SetChatEnabled(!OverlayOpen);
             hud.SetPlayerHudVisible(local.Alive);
             if (local.Alive) hud.SetStats(local.Hp, local.MaxHp, local.Ammo, local.Magazine, local.Reloading);
+
+            // Manual respawn (U7): one prompt line once the minimum wait is over; Space asks the server.
+            bool prompt = WaitingToRespawn && Time.unscaledTime >= respawnAllowedAt;
+            hud.SetRespawnPrompt(prompt && !hud.ResultsVisible);
+            if (prompt && inputEnabled && keyboard != null && keyboard.spaceKey.wasPressedThisFrame
+                && Time.unscaledTime >= nextRespawnRequest)
+                RequestRespawn();
+        }
+
+        private void RequestRespawn()
+        {
+            session.SendRespawn();
+            nextRespawnRequest = Time.unscaledTime + 0.5f; // Not more than twice a second.
         }
 
         private void LateUpdate()
@@ -355,7 +385,7 @@ namespace Fps.Game
                 followTargets.Clear();
                 foreach (var pair in remotes) followTargets[pair.Key] = pair.Value.transform;
                 bool input = !OverlayOpen && !hud.ResultsVisible && !hud.ChatFocused && Application.isFocused;
-                spectator.Tick(cam, input, followTargets);
+                spectator.Tick(cam, input, followTargets, freeFly: !WaitingToRespawn);
             }
             hud.UpdatePlates(cam, remotes.Values, NameOf);
         }
@@ -375,7 +405,7 @@ namespace Fps.Game
         /// </summary>
         public string DebugPreview(bool firstPerson)
         {
-            cam = Camera.main;
+            cam = sceneCamera != null ? sceneCamera : Camera.main;
             active = true;
             EnsureMap();
             mapRoot.gameObject.SetActive(true);

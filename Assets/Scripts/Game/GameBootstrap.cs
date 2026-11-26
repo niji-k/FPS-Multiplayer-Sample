@@ -4,9 +4,9 @@ using UnityEngine;
 namespace Fps.Game
 {
     /// <summary>
-    /// Adds the gameplay layer at runtime, so the MainMenu scene needs no new objects (decision A18):
-    /// a <see cref="GameSession"/> next to the scene's NetClient/RoomSession, and a "Game" root with
-    /// <see cref="GameWorld"/> (arena, characters, bullets, HUD).
+    /// Adds <see cref="GameSession"/> (gameplay protocol) and <see cref="GameScene"/> (loads the Game
+    /// scene while in a room) next to MainMenu's NetClient/RoomSession at startup (A18, A40). The
+    /// gameplay itself lives in <c>Assets/Scenes/Game.unity</c>.
     /// </summary>
     public static class GameBootstrap
     {
@@ -18,12 +18,7 @@ namespace Fps.Game
                 : Object.FindFirstObjectByType<RoomSession>();
             if (room == null) return; // A scene without networking (e.g. SampleScene).
             if (room.GetComponent<GameSession>() == null) room.gameObject.AddComponent<GameSession>();
-            if (GameWorld.Instance == null)
-            {
-                var go = new GameObject("Game");
-                Object.DontDestroyOnLoad(go);
-                go.AddComponent<GameWorld>();
-            }
+            if (room.GetComponent<GameScene>() == null) room.gameObject.AddComponent<GameScene>();
         }
     }
 }

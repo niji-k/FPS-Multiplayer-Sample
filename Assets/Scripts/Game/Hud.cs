@@ -33,6 +33,7 @@ namespace Fps.Game
         private Image hpFill;
         private TMP_Text hpText;
         private TMP_Text ammoText;
+        private TMP_Text respawnText;      // "Press Space to respawn" while dead (U7)
         private RectTransform chatRoot;
         private TMP_Text chatText;
         private Image chatBackground;
@@ -103,6 +104,13 @@ namespace Fps.Game
             RectTransform dot = Rect("Dot", playerHud, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-3f, -3f), new Vector2(3f, 3f));
             Img(dot, new Color(1f, 1f, 1f, 0.9f)).gameObject.AddComponent<Outline>().effectColor = new Color(0f, 0f, 0f, 0.8f);
 
+            // Respawn prompt (U7): the only line shown while dead, below the centre.
+            respawnText = Text("RespawnPrompt", canvasRect, 36, TextAlignmentOptions.Center);
+            Place(respawnText.rectTransform, new Vector2(0.5f, 0.35f), new Vector2(-500f, -30f), new Vector2(500f, 30f));
+            respawnText.text = "Press Space to respawn";
+            respawnText.gameObject.AddComponent<Outline>().effectColor = new Color(0f, 0f, 0f, 0.8f);
+            respawnText.gameObject.SetActive(false);
+
             BuildChat();
             BuildResults();
         }
@@ -172,6 +180,13 @@ namespace Fps.Game
             var canvas = GetComponent<Canvas>();
             if (canvas.enabled == hidden) canvas.enabled = !hidden;
         }
+
+        public void SetRespawnPrompt(bool visible)
+        {
+            if (respawnText.gameObject.activeSelf != visible) respawnText.gameObject.SetActive(visible);
+        }
+
+        public bool RespawnPromptVisible => respawnText.gameObject.activeSelf;
 
         public void SetPlayerHudVisible(bool visible)
         {

@@ -103,6 +103,13 @@ namespace Fps.Net
             net.SendOneWay(new Envelope { ReqReload = new ReqReload() });
         }
 
+        /// <summary>Manual respawn while dead (U7); the server answers with ResSpawnPush or ignores it.</summary>
+        public void SendRespawn()
+        {
+            if (!InRoom) return;
+            net.SendOneWay(new Envelope { ReqRespawn = new ReqRespawn() });
+        }
+
         // ---------- Room lifecycle ----------
 
         private void OnRoomEntered(RoomInfo info, System.Collections.Generic.IReadOnlyList<ChatMessage> _)

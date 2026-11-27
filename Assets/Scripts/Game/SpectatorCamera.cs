@@ -53,7 +53,7 @@ namespace Fps.Game
             if (input)
             {
                 if (keyboard.tabKey.wasPressedThisFrame || mouse.leftButton.wasPressedThisFrame) Cycle(cam, targets);
-                Vector2 look = mouse.delta.ReadValue() * GameConstants.MouseSensitivity;
+                Vector2 look = mouse.delta.ReadValue() * GameSettings.LookDegreesPerPixel;
                 yaw = Mathf.Repeat(yaw + look.x, 360f);
                 pitch = Mathf.Clamp(pitch - look.y, -89f, 89f);
             }

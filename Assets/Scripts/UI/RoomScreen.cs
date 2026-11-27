@@ -7,6 +7,7 @@ using UnityEngine.UI;
 
 /// <summary>
 /// In-lobby screen (task C4): member list, spectate or play, character select, and exit.
+/// In a game it is the Esc overlay; its Settings button opens <see cref="SettingsScreen"/> over it (C7).
 /// Everything is driven by <see cref="RoomSession"/>, which follows the server's pushes.
 /// </summary>
 public class RoomScreen : MonoBehaviour
@@ -39,6 +40,8 @@ public class RoomScreen : MonoBehaviour
         }
         UpdateLabels();
         exitButton.onClick.AddListener(Exit);
+        Button settings = MenuUi.MakeButton("SettingsButton", transform, "Settings", 1560f, 830f, 380f, 90f);
+        settings.onClick.AddListener(menu.ShowSettings);
     }
 
     private void OnEnable()

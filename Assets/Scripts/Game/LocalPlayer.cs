@@ -113,7 +113,7 @@ namespace Fps.Game
 
             if (input)
             {
-                Vector2 look = mouse.delta.ReadValue() * GameConstants.MouseSensitivity;
+                Vector2 look = mouse.delta.ReadValue() * GameSettings.LookDegreesPerPixel;
                 Yaw = Mathf.Repeat(Yaw + look.x, 360f);
                 Pitch = Mathf.Clamp(Pitch - look.y, -89f, 89f);
             }

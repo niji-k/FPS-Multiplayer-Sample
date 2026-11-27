@@ -144,7 +144,7 @@ namespace Fps.Game
             OverlayOpen = false;
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
-            if (menu != null && !menu.RoomMenuVisible) menu.ShowLobbyMenu();
+            if (menu != null && !menu.RoomMenuVisible) menu.ShowLobbyMenu(); // Also closes Settings.
         }
 
         private void EnsureMap()
@@ -338,10 +338,15 @@ namespace Fps.Game
             if (!active) return;
             var keyboard = Keyboard.current;
 
-            if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame && !hud.ChatFocused && !hud.ChatJustClosed)
+            // Esc toggles the room overlay; Settings (opened from it) uses Esc itself to go back to it.
+            bool escFree = menu == null || (!menu.SettingsVisible && menu.EscHandledFrame != Time.frameCount);
+            if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame && escFree && !hud.ChatFocused && !hud.ChatJustClosed)
+            {
+                if (menu != null) menu.EscHandledFrame = Time.frameCount;
                 SetOverlay(!OverlayOpen);
-            // RoomScreen's Exit or a drop may have changed panels behind our back.
-            if (menu != null && OverlayOpen != menu.RoomMenuVisible) OverlayOpen = menu.RoomMenuVisible;
+            }
+            // RoomScreen's Exit, Settings or a drop may have changed panels behind our back.
+            if (menu != null && OverlayOpen != menu.OverlayVisible) OverlayOpen = menu.OverlayVisible;
 
             bool playing = !OverlayOpen && !hud.ResultsVisible;
             bool inputEnabled = playing && !hud.ChatFocused && Application.isFocused;

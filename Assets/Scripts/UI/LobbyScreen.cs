@@ -3,11 +3,12 @@ using Fps.Net;
 using Fps.Protocol;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 /// <summary>
 /// Lobby list screen (tasks C1, C3): shows the server's lobbies, or sample rows when offline,
-/// and wires up Join lobby and Make lobby.
+/// and wires up Join lobby and Make lobby. Back (or Esc) returns to the main menu (C11, A45).
 /// </summary>
 public class LobbyScreen : MonoBehaviour
 {
@@ -18,6 +19,7 @@ public class LobbyScreen : MonoBehaviour
     [SerializeField] private TMP_Text statusText;
     [SerializeField] private MakeLobbyDialog makeDialog;
 
+    private Button backButton;
     private RoomSession session;
     private NetClient net;
     private string message; // Last error or action result; cleared on refresh.
@@ -27,6 +29,24 @@ public class LobbyScreen : MonoBehaviour
         joinButton.onClick.AddListener(JoinSelected);
         makeButton.onClick.AddListener(OpenMakeDialog);
         listView.RowActivated += room => Join(room);
+        backButton = MenuUi.MakeButton("BackButton", transform, "Back", 170f, 100f, 240f, 90f, 48f);
+        backButton.onClick.AddListener(Back);
+    }
+
+    private void Update()
+    {
+        Keyboard keyboard = Keyboard.current;
+        if (keyboard == null || !keyboard.escapeKey.wasPressedThisFrame || menu.EscHandledFrame == Time.frameCount) return;
+        menu.EscHandledFrame = Time.frameCount;
+        if (makeDialog.gameObject.activeSelf) makeDialog.Close(); // Esc backs out of the dialog first.
+        else Back();
+    }
+
+    private void Back()
+    {
+        if (session != null && session.Busy) return; // A join or create is on its way; let it finish.
+        makeDialog.Close();
+        menu.ShowMainMenu();
     }
 
     private void OnEnable()
@@ -72,6 +92,7 @@ public class LobbyScreen : MonoBehaviour
 
         joinButton.interactable = !session.Busy;
         makeButton.interactable = !session.Busy;
+        backButton.interactable = !session.Busy;
     }
 
     private void SetMessage(string text)

@@ -91,6 +91,42 @@ public static class MenuUi
         if (text != null) text.text = label;
     }
 
+    /// <summary>
+    /// A single-line text field: white box, black text, grey placeholder. Build it under an inactive
+    /// parent (like the other runtime panels) so TMP_InputField enables with its parts in place.
+    /// </summary>
+    public static TMP_InputField MakeInput(string name, Transform parent, string placeholder, float cx, float cy,
+        float w, float h, float fontSize = 40f)
+    {
+        RectTransform rt = Rect(name, parent);
+        PlaceTopLeft(rt, cx, cy, w, h);
+        var image = rt.gameObject.AddComponent<Image>();
+        image.color = Color.white;
+
+        RectTransform area = Rect("TextArea", rt);
+        Stretch(area);
+        area.offsetMin = new Vector2(16f, 6f);
+        area.offsetMax = new Vector2(-16f, -6f);
+        area.gameObject.AddComponent<RectMask2D>();
+
+        TextMeshProUGUI hint = Text("Placeholder", area, placeholder, fontSize, false, TextAlignmentOptions.MidlineLeft);
+        hint.color = new Color(0f, 0f, 0f, 0.4f);
+        hint.fontStyle = FontStyles.Italic;
+        Stretch(hint.rectTransform);
+        TextMeshProUGUI text = Text("Text", area, string.Empty, fontSize, false, TextAlignmentOptions.MidlineLeft);
+        Stretch(text.rectTransform);
+
+        var input = rt.gameObject.AddComponent<TMP_InputField>();
+        input.targetGraphic = image;
+        input.textViewport = area;
+        input.textComponent = text;
+        input.placeholder = hint;
+        input.lineType = TMP_InputField.LineType.SingleLine;
+        PlayerText.Plain(input); // Every runtime field takes typed text (A68).
+        input.pointSize = fontSize;
+        return input;
+    }
+
     /// <summary>A plain horizontal slider: grey track, blue fill, dark handle. No sprites needed.</summary>
     public static Slider MakeSlider(string name, Transform parent, float cx, float cy, float w, float h,
         float min, float max)

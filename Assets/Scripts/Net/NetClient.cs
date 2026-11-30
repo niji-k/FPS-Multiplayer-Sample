@@ -41,6 +41,13 @@ namespace Fps.Net
         public event Action<bool> ConnectionChanged;
         /// <summary>A push from the PUB socket: topic and envelope.</summary>
         public event Action<string, Envelope> PushReceived;
+        /// <summary>
+        /// A message on the DEALER with request_id 0: a per-connection push from the ROUTER,
+        /// such as ResKickedPush (A71).
+        /// </summary>
+        public event Action<Envelope> DirectPushReceived;
+        /// <summary>A reply carried ERROR_NOT_AUTHENTICATED (A71). Raised before the request's callback.</summary>
+        public event Action NotAuthenticated;
 
         // Owned by the poller thread once it runs. Touch them only through `commands`.
         private NetMQPoller poller;
@@ -139,8 +146,8 @@ namespace Fps.Net
             {
                 if (item.Envelope == null) Complete(item.FailedRequestId, null);
                 else if (item.Topic != null) RaisePush(item.Topic, item.Envelope);
-                else if (item.Envelope.RequestId != 0) Complete(item.Envelope.RequestId, item.Envelope);
-                else Debug.LogWarning($"[Net] Reply without request id: error={item.Envelope.Error}");
+                else if (item.Envelope.RequestId != 0) CompleteReply(item.Envelope);
+                else RaiseDirectPush(item.Envelope);
             }
 
             float now = Time.unscaledTime;
@@ -169,6 +176,27 @@ namespace Fps.Net
             IsConnected = value;
             Debug.Log(value ? $"[Net] Connected to {Endpoint}" : $"[Net] Lost connection to {Endpoint}");
             try { ConnectionChanged?.Invoke(value); }
+            catch (Exception e) { Debug.LogException(e); }
+        }
+
+        private void CompleteReply(Envelope reply)
+        {
+            if (reply.Error == Fps.Protocol.ErrorCode.ErrorNotAuthenticated)
+            {
+                try { NotAuthenticated?.Invoke(); }
+                catch (Exception e) { Debug.LogException(e); }
+            }
+            Complete(reply.RequestId, reply);
+        }
+
+        private void RaiseDirectPush(Envelope push)
+        {
+            if (push.PayloadCase == Envelope.PayloadOneofCase.None)
+            {
+                Debug.LogWarning($"[Net] Reply without request id: error={push.Error}");
+                return;
+            }
+            try { DirectPushReceived?.Invoke(push); }
             catch (Exception e) { Debug.LogException(e); }
         }
 

@@ -124,6 +124,7 @@ namespace Fps.Game
             Place(chatText.rectTransform, Vector2.zero, new Vector2(12f, 56f), new Vector2(-12f, -8f), Vector2.one);
             chatText.overflowMode = TextOverflowModes.Truncate;
             chatText.richText = true; // Our own markup only; user text is escaped in Escape().
+            chatText.parseCtrlCharacters = false; // A69: a typed "\n" stays literal.
 
             chatNotice = Text("Notice", chatRoot, 20, TextAlignmentOptions.BottomLeft);
             Place(chatNotice.rectTransform, Vector2.zero, new Vector2(12f, 52f), new Vector2(-12f, 80f), new Vector2(1f, 0f));
@@ -137,10 +138,9 @@ namespace Fps.Game
             field.GetComponent<Image>().color = new Color(0f, 0f, 0f, 0.6f);
             chatInput = field.GetComponent<TMP_InputField>();
             chatInput.lineType = TMP_InputField.LineType.SingleLine;
-            chatInput.richText = false;
+            PlayerText.Plain(chatInput); // A68
             chatInput.textComponent.color = Color.white;
             chatInput.textComponent.fontSize = 24;
-            chatInput.textComponent.richText = false;
             chatInput.caretColor = Color.white;
             chatInput.customCaretColor = true;
             if (chatInput.placeholder is TMP_Text placeholder)
@@ -167,7 +167,8 @@ namespace Fps.Game
             Place(resultsTitle.rectTransform, new Vector2(0f, 1f), new Vector2(20f, -90f), new Vector2(-20f, -20f), Vector2.one);
             resultsBody = Text("Rows", results, 28, TextAlignmentOptions.TopLeft);
             Place(resultsBody.rectTransform, Vector2.zero, new Vector2(50f, 30f), new Vector2(-50f, -110f), Vector2.one);
-            resultsBody.richText = true;
+            resultsBody.richText = true; // Names are escaped in Escape() (A69).
+            resultsBody.parseCtrlCharacters = false;
             resultsBody.overflowMode = TextOverflowModes.Truncate;
             results.gameObject.SetActive(false);
         }
@@ -262,7 +263,7 @@ namespace Fps.Game
             RectTransform root = Rect("Plate", plateRoot, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-110f, 0f), new Vector2(110f, 44f));
             root.pivot = new Vector2(0.5f, 0f);
             TMP_Text name = Text("Name", root, 24, TextAlignmentOptions.Bottom);
-            name.richText = false;
+            PlayerText.Plain(name); // Nickname (A68).
             name.overflowMode = TextOverflowModes.Truncate;
             Place(name.rectTransform, Vector2.zero, new Vector2(0f, 12f), new Vector2(0f, 0f), Vector2.one);
             name.outlineWidth = 0.2f;
@@ -319,7 +320,7 @@ namespace Fps.Game
             RefreshChat();
         }
 
-        private static string Escape(string s) => (s ?? string.Empty).Replace("<", "<​"); // Breaks tags.
+        private static string Escape(string s) => PlayerText.Escape(s); // A69
 
         private void RefreshChat()
         {

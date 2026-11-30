@@ -15,7 +15,7 @@ public class PlayerRow : MonoBehaviour
 
     public void Bind(PlayerInfo player, bool isMe)
     {
-        nameText.text = isMe ? player.DisplayName + " (you)" : player.DisplayName;
+        PlayerText.Set(nameText, isMe ? player.DisplayName + " (you)" : player.DisplayName); // A68
         bool playing = player.Role == PlayerRole.RolePlayer;
         roleText.text = playing ? "Player" : "Spectator";
         characterText.text = playing ? CharacterCatalog.Name(player.CharacterId) : "-";

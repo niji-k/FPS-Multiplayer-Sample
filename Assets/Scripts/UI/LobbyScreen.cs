@@ -85,6 +85,7 @@ public class LobbyScreen : MonoBehaviour
         bool online = net.IsConnected;
         listView.Show(online ? session.Rooms : LobbyListView.PlaceholderRooms());
 
+        PlayerText.Plain(statusText); // Messages can contain a room name (A68).
         if (message != null) statusText.text = message;
         else if (!online) statusText.text = "Offline. Showing sample lobbies.\nServer: " + net.Endpoint;
         else if (session.Rooms.Count == 0) statusText.text = "No lobbies yet. Make one!";
@@ -124,7 +125,7 @@ public class LobbyScreen : MonoBehaviour
         if (!net.IsConnected) { SetMessage("Server not reachable."); return; }
         message = null;
         Refresh();
-        makeDialog.Open(DefaultRoomName(session.DisplayName), CreateRoom);
+        makeDialog.Open(DefaultRoomName(AuthSession.Instance != null ? AuthSession.Instance.Nickname : null), CreateRoom);
     }
 
     private void CreateRoom(string roomName)
@@ -139,9 +140,10 @@ public class LobbyScreen : MonoBehaviour
         });
     }
 
-    private static string DefaultRoomName(string displayName)
+    private static string DefaultRoomName(string nickname)
     {
-        string name = displayName + "'s lobby";
+        if (string.IsNullOrEmpty(nickname)) return "New lobby";
+        string name = nickname + "'s lobby";
         while (Encoding.UTF8.GetByteCount(name) > RoomSession.MaxRoomNameBytes)
             name = name.Substring(0, name.Length - 1);
         return name;

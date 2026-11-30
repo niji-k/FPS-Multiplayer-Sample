@@ -35,36 +35,36 @@ namespace Fps.Protocol {
             "eF9wbGF5ZXJzGAUgASgNImAKCFJvb21JbmZvEg8KB3Jvb21faWQYASABKA0S",
             "DAoEbmFtZRgCIAEoCRITCgttYXhfcGxheWVycxgDIAEoDRIgCgdwbGF5ZXJz",
             "GAQgAygLMg8uZnBzLlBsYXllckluZm8iDQoLUmVxUm9vbUxpc3QiLgoLUmVz",
-            "Um9vbUxpc3QSHwoFcm9vbXMYASADKAsyEC5mcHMuUm9vbVN1bW1hcnkiTQoN",
-            "UmVxQ3JlYXRlUm9vbRIRCglyb29tX25hbWUYASABKAkSFAoMZGlzcGxheV9u",
-            "YW1lGAIgASgJEhMKC21heF9wbGF5ZXJzGAMgASgNIqQBCg1SZXNDcmVhdGVS",
-            "b29tEh8KBnJlc3VsdBgBIAEoDjIPLmZwcy5Sb29tUmVzdWx0EhsKBHJvb20Y",
-            "AiABKAsyDS5mcHMuUm9vbUluZm8SFgoOeW91cl9wbGF5ZXJfaWQYAyABKA0S",
-            "HgoFbWF0Y2gYBCABKAsyDy5mcHMuTWF0Y2hTdGF0ZRIdCgRnYW1lGAUgASgL",
-            "Mg8uZnBzLkdhbWVDb25maWciNAoLUmVxSm9pblJvb20SDwoHcm9vbV9pZBgB",
-            "IAEoDRIUCgxkaXNwbGF5X25hbWUYAiABKAkiyQEKC1Jlc0pvaW5Sb29tEh8K",
-            "BnJlc3VsdBgBIAEoDjIPLmZwcy5Sb29tUmVzdWx0EhsKBHJvb20YAiABKAsy",
-            "DS5mcHMuUm9vbUluZm8SFgoOeW91cl9wbGF5ZXJfaWQYAyABKA0SJQoLcmVj",
-            "ZW50X2NoYXQYBCADKAsyEC5mcHMuQ2hhdE1lc3NhZ2USHgoFbWF0Y2gYBSAB",
-            "KAsyDy5mcHMuTWF0Y2hTdGF0ZRIdCgRnYW1lGAYgASgLMg8uZnBzLkdhbWVD",
-            "b25maWciDgoMUmVxTGVhdmVSb29tIi8KDFJlc0xlYXZlUm9vbRIfCgZyZXN1",
-            "bHQYASABKA4yDy5mcHMuUm9vbVJlc3VsdCJHChBSZXFTZXRMb2JieVN0YXRl",
-            "Eh0KBHJvbGUYASABKA4yDy5mcHMuUGxheWVyUm9sZRIUCgxjaGFyYWN0ZXJf",
-            "aWQYAiABKA0iUQoQUmVzU2V0TG9iYnlTdGF0ZRIfCgZyZXN1bHQYASABKA4y",
-            "Dy5mcHMuUm9vbVJlc3VsdBIcCgN5b3UYAiABKAsyDy5mcHMuUGxheWVySW5m",
-            "byJEChBSZXNFbnRlclJvb21QdXNoEg8KB3Jvb21faWQYASABKA0SHwoGcGxh",
-            "eWVyGAIgASgLMg8uZnBzLlBsYXllckluZm8iNgoQUmVzTGVhdmVSb29tUHVz",
-            "aBIPCgdyb29tX2lkGAEgASgNEhEKCXBsYXllcl9pZBgCIAEoDSJFChFSZXNM",
-            "b2JieVN0YXRlUHVzaBIPCgdyb29tX2lkGAEgASgNEh8KBnBsYXllchgCIAEo",
-            "CzIPLmZwcy5QbGF5ZXJJbmZvIjIKD1Jlc1Jvb21MaXN0UHVzaBIfCgVyb29t",
-            "cxgBIAMoCzIQLmZwcy5Sb29tU3VtbWFyeSr4AQoKUm9vbVJlc3VsdBILCgdS",
-            "T09NX09LEAASEgoOUk9PTV9OT1RfRk9VTkQQARINCglST09NX0ZVTEwQAhIV",
-            "ChFST09NX1BMQVlFUlNfRlVMTBADEhgKFFJPT01fQUxSRUFEWV9JTl9ST09N",
-            "EAQSFAoQUk9PTV9OT1RfSU5fUk9PTRAFEhoKFlJPT01fSU5WQUxJRF9ST09N",
-            "X05BTUUQBhIdChlST09NX0lOVkFMSURfRElTUExBWV9OQU1FEAcSHAoYUk9P",
-            "TV9JTlZBTElEX01BWF9QTEFZRVJTEAgSGgoWUk9PTV9JTlZBTElEX0NIQVJB",
-            "Q1RFUhAJKjEKClBsYXllclJvbGUSEgoOUk9MRV9TUEVDVEFUT1IQABIPCgtS",
-            "T0xFX1BMQVlFUhABQhFIAaoCDEZwcy5Qcm90b2NvbGIGcHJvdG8z"));
+            "Um9vbUxpc3QSHwoFcm9vbXMYASADKAsyEC5mcHMuUm9vbVN1bW1hcnkiSwoN",
+            "UmVxQ3JlYXRlUm9vbRIRCglyb29tX25hbWUYASABKAkSEwoLbWF4X3BsYXll",
+            "cnMYAyABKA1KBAgCEANSDGRpc3BsYXlfbmFtZSKkAQoNUmVzQ3JlYXRlUm9v",
+            "bRIfCgZyZXN1bHQYASABKA4yDy5mcHMuUm9vbVJlc3VsdBIbCgRyb29tGAIg",
+            "ASgLMg0uZnBzLlJvb21JbmZvEhYKDnlvdXJfcGxheWVyX2lkGAMgASgNEh4K",
+            "BW1hdGNoGAQgASgLMg8uZnBzLk1hdGNoU3RhdGUSHQoEZ2FtZRgFIAEoCzIP",
+            "LmZwcy5HYW1lQ29uZmlnIjIKC1JlcUpvaW5Sb29tEg8KB3Jvb21faWQYASAB",
+            "KA1KBAgCEANSDGRpc3BsYXlfbmFtZSLJAQoLUmVzSm9pblJvb20SHwoGcmVz",
+            "dWx0GAEgASgOMg8uZnBzLlJvb21SZXN1bHQSGwoEcm9vbRgCIAEoCzINLmZw",
+            "cy5Sb29tSW5mbxIWCg55b3VyX3BsYXllcl9pZBgDIAEoDRIlCgtyZWNlbnRf",
+            "Y2hhdBgEIAMoCzIQLmZwcy5DaGF0TWVzc2FnZRIeCgVtYXRjaBgFIAEoCzIP",
+            "LmZwcy5NYXRjaFN0YXRlEh0KBGdhbWUYBiABKAsyDy5mcHMuR2FtZUNvbmZp",
+            "ZyIOCgxSZXFMZWF2ZVJvb20iLwoMUmVzTGVhdmVSb29tEh8KBnJlc3VsdBgB",
+            "IAEoDjIPLmZwcy5Sb29tUmVzdWx0IkcKEFJlcVNldExvYmJ5U3RhdGUSHQoE",
+            "cm9sZRgBIAEoDjIPLmZwcy5QbGF5ZXJSb2xlEhQKDGNoYXJhY3Rlcl9pZBgC",
+            "IAEoDSJRChBSZXNTZXRMb2JieVN0YXRlEh8KBnJlc3VsdBgBIAEoDjIPLmZw",
+            "cy5Sb29tUmVzdWx0EhwKA3lvdRgCIAEoCzIPLmZwcy5QbGF5ZXJJbmZvIkQK",
+            "EFJlc0VudGVyUm9vbVB1c2gSDwoHcm9vbV9pZBgBIAEoDRIfCgZwbGF5ZXIY",
+            "AiABKAsyDy5mcHMuUGxheWVySW5mbyI2ChBSZXNMZWF2ZVJvb21QdXNoEg8K",
+            "B3Jvb21faWQYASABKA0SEQoJcGxheWVyX2lkGAIgASgNIkUKEVJlc0xvYmJ5",
+            "U3RhdGVQdXNoEg8KB3Jvb21faWQYASABKA0SHwoGcGxheWVyGAIgASgLMg8u",
+            "ZnBzLlBsYXllckluZm8iMgoPUmVzUm9vbUxpc3RQdXNoEh8KBXJvb21zGAEg",
+            "AygLMhAuZnBzLlJvb21TdW1tYXJ5KvgBCgpSb29tUmVzdWx0EgsKB1JPT01f",
+            "T0sQABISCg5ST09NX05PVF9GT1VORBABEg0KCVJPT01fRlVMTBACEhUKEVJP",
+            "T01fUExBWUVSU19GVUxMEAMSGAoUUk9PTV9BTFJFQURZX0lOX1JPT00QBBIU",
+            "ChBST09NX05PVF9JTl9ST09NEAUSGgoWUk9PTV9JTlZBTElEX1JPT01fTkFN",
+            "RRAGEh0KGVJPT01fSU5WQUxJRF9ESVNQTEFZX05BTUUQBxIcChhST09NX0lO",
+            "VkFMSURfTUFYX1BMQVlFUlMQCBIaChZST09NX0lOVkFMSURfQ0hBUkFDVEVS",
+            "EAkqMQoKUGxheWVyUm9sZRISCg5ST0xFX1NQRUNUQVRPUhAAEg8KC1JPTEVf",
+            "UExBWUVSEAFCEUgBqgIMRnBzLlByb3RvY29sYgZwcm90bzM="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { global::Fps.Protocol.ChatReflection.Descriptor, global::Fps.Protocol.GameplayReflection.Descriptor, global::Fps.Protocol.MatchReflection.Descriptor, },
           new pbr::GeneratedClrTypeInfo(new[] {typeof(global::Fps.Protocol.RoomResult), typeof(global::Fps.Protocol.PlayerRole), }, null, new pbr::GeneratedClrTypeInfo[] {
@@ -73,9 +73,9 @@ namespace Fps.Protocol {
             new pbr::GeneratedClrTypeInfo(typeof(global::Fps.Protocol.RoomInfo), global::Fps.Protocol.RoomInfo.Parser, new[]{ "RoomId", "Name", "MaxPlayers", "Players" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Fps.Protocol.ReqRoomList), global::Fps.Protocol.ReqRoomList.Parser, null, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Fps.Protocol.ResRoomList), global::Fps.Protocol.ResRoomList.Parser, new[]{ "Rooms" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Fps.Protocol.ReqCreateRoom), global::Fps.Protocol.ReqCreateRoom.Parser, new[]{ "RoomName", "DisplayName", "MaxPlayers" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Fps.Protocol.ReqCreateRoom), global::Fps.Protocol.ReqCreateRoom.Parser, new[]{ "RoomName", "MaxPlayers" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Fps.Protocol.ResCreateRoom), global::Fps.Protocol.ResCreateRoom.Parser, new[]{ "Result", "Room", "YourPlayerId", "Match", "Game" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Fps.Protocol.ReqJoinRoom), global::Fps.Protocol.ReqJoinRoom.Parser, new[]{ "RoomId", "DisplayName" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Fps.Protocol.ReqJoinRoom), global::Fps.Protocol.ReqJoinRoom.Parser, new[]{ "RoomId" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Fps.Protocol.ResJoinRoom), global::Fps.Protocol.ResJoinRoom.Parser, new[]{ "Result", "Room", "YourPlayerId", "RecentChat", "Match", "Game" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Fps.Protocol.ReqLeaveRoom), global::Fps.Protocol.ReqLeaveRoom.Parser, null, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Fps.Protocol.ResLeaveRoom), global::Fps.Protocol.ResLeaveRoom.Parser, new[]{ "Result" }, null, null, null, null),
@@ -120,6 +120,9 @@ namespace Fps.Protocol {
     /// Empty or too long.
     /// </summary>
     [pbr::OriginalName("ROOM_INVALID_ROOM_NAME")] RoomInvalidRoomName = 6,
+    /// <summary>
+    /// Unused since P8 (the server sets display names).
+    /// </summary>
     [pbr::OriginalName("ROOM_INVALID_DISPLAY_NAME")] RoomInvalidDisplayName = 7,
     [pbr::OriginalName("ROOM_INVALID_MAX_PLAYERS")] RoomInvalidMaxPlayers = 8,
     /// <summary>
@@ -1560,7 +1563,6 @@ namespace Fps.Protocol {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ReqCreateRoom(ReqCreateRoom other) : this() {
       roomName_ = other.roomName_;
-      displayName_ = other.displayName_;
       maxPlayers_ = other.maxPlayers_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
@@ -1580,21 +1582,6 @@ namespace Fps.Protocol {
       get { return roomName_; }
       set {
         roomName_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
-      }
-    }
-
-    /// <summary>Field number for the "display_name" field.</summary>
-    public const int DisplayNameFieldNumber = 2;
-    private string displayName_ = "";
-    /// <summary>
-    /// Provisional identity (D2).
-    /// </summary>
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public string DisplayName {
-      get { return displayName_; }
-      set {
-        displayName_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
       }
     }
 
@@ -1629,7 +1616,6 @@ namespace Fps.Protocol {
         return true;
       }
       if (RoomName != other.RoomName) return false;
-      if (DisplayName != other.DisplayName) return false;
       if (MaxPlayers != other.MaxPlayers) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
@@ -1639,7 +1625,6 @@ namespace Fps.Protocol {
     public override int GetHashCode() {
       int hash = 1;
       if (RoomName.Length != 0) hash ^= RoomName.GetHashCode();
-      if (DisplayName.Length != 0) hash ^= DisplayName.GetHashCode();
       if (MaxPlayers != 0) hash ^= MaxPlayers.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
@@ -1663,10 +1648,6 @@ namespace Fps.Protocol {
         output.WriteRawTag(10);
         output.WriteString(RoomName);
       }
-      if (DisplayName.Length != 0) {
-        output.WriteRawTag(18);
-        output.WriteString(DisplayName);
-      }
       if (MaxPlayers != 0) {
         output.WriteRawTag(24);
         output.WriteUInt32(MaxPlayers);
@@ -1685,10 +1666,6 @@ namespace Fps.Protocol {
         output.WriteRawTag(10);
         output.WriteString(RoomName);
       }
-      if (DisplayName.Length != 0) {
-        output.WriteRawTag(18);
-        output.WriteString(DisplayName);
-      }
       if (MaxPlayers != 0) {
         output.WriteRawTag(24);
         output.WriteUInt32(MaxPlayers);
@@ -1705,9 +1682,6 @@ namespace Fps.Protocol {
       int size = 0;
       if (RoomName.Length != 0) {
         size += 1 + pb::CodedOutputStream.ComputeStringSize(RoomName);
-      }
-      if (DisplayName.Length != 0) {
-        size += 1 + pb::CodedOutputStream.ComputeStringSize(DisplayName);
       }
       if (MaxPlayers != 0) {
         size += 1 + pb::CodedOutputStream.ComputeUInt32Size(MaxPlayers);
@@ -1726,9 +1700,6 @@ namespace Fps.Protocol {
       }
       if (other.RoomName.Length != 0) {
         RoomName = other.RoomName;
-      }
-      if (other.DisplayName.Length != 0) {
-        DisplayName = other.DisplayName;
       }
       if (other.MaxPlayers != 0) {
         MaxPlayers = other.MaxPlayers;
@@ -1752,10 +1723,6 @@ namespace Fps.Protocol {
             RoomName = input.ReadString();
             break;
           }
-          case 18: {
-            DisplayName = input.ReadString();
-            break;
-          }
           case 24: {
             MaxPlayers = input.ReadUInt32();
             break;
@@ -1777,10 +1744,6 @@ namespace Fps.Protocol {
             break;
           case 10: {
             RoomName = input.ReadString();
-            break;
-          }
-          case 18: {
-            DisplayName = input.ReadString();
             break;
           }
           case 24: {
@@ -2208,7 +2171,6 @@ namespace Fps.Protocol {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ReqJoinRoom(ReqJoinRoom other) : this() {
       roomId_ = other.roomId_;
-      displayName_ = other.displayName_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -2230,21 +2192,6 @@ namespace Fps.Protocol {
       }
     }
 
-    /// <summary>Field number for the "display_name" field.</summary>
-    public const int DisplayNameFieldNumber = 2;
-    private string displayName_ = "";
-    /// <summary>
-    /// Provisional identity (D2).
-    /// </summary>
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public string DisplayName {
-      get { return displayName_; }
-      set {
-        displayName_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
-      }
-    }
-
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -2261,7 +2208,6 @@ namespace Fps.Protocol {
         return true;
       }
       if (RoomId != other.RoomId) return false;
-      if (DisplayName != other.DisplayName) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -2270,7 +2216,6 @@ namespace Fps.Protocol {
     public override int GetHashCode() {
       int hash = 1;
       if (RoomId != 0) hash ^= RoomId.GetHashCode();
-      if (DisplayName.Length != 0) hash ^= DisplayName.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -2293,10 +2238,6 @@ namespace Fps.Protocol {
         output.WriteRawTag(8);
         output.WriteUInt32(RoomId);
       }
-      if (DisplayName.Length != 0) {
-        output.WriteRawTag(18);
-        output.WriteString(DisplayName);
-      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -2311,10 +2252,6 @@ namespace Fps.Protocol {
         output.WriteRawTag(8);
         output.WriteUInt32(RoomId);
       }
-      if (DisplayName.Length != 0) {
-        output.WriteRawTag(18);
-        output.WriteString(DisplayName);
-      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -2327,9 +2264,6 @@ namespace Fps.Protocol {
       int size = 0;
       if (RoomId != 0) {
         size += 1 + pb::CodedOutputStream.ComputeUInt32Size(RoomId);
-      }
-      if (DisplayName.Length != 0) {
-        size += 1 + pb::CodedOutputStream.ComputeStringSize(DisplayName);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -2345,9 +2279,6 @@ namespace Fps.Protocol {
       }
       if (other.RoomId != 0) {
         RoomId = other.RoomId;
-      }
-      if (other.DisplayName.Length != 0) {
-        DisplayName = other.DisplayName;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -2368,10 +2299,6 @@ namespace Fps.Protocol {
             RoomId = input.ReadUInt32();
             break;
           }
-          case 18: {
-            DisplayName = input.ReadString();
-            break;
-          }
         }
       }
     #endif
@@ -2389,10 +2316,6 @@ namespace Fps.Protocol {
             break;
           case 8: {
             RoomId = input.ReadUInt32();
-            break;
-          }
-          case 18: {
-            DisplayName = input.ReadString();
             break;
           }
         }

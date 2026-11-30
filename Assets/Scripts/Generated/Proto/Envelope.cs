@@ -24,48 +24,55 @@ namespace Fps.Protocol {
     static EnvelopeReflection() {
       byte[] descriptorData = global::System.Convert.FromBase64String(
           string.Concat(
-            "Cg5lbnZlbG9wZS5wcm90bxIDZnBzGgpjaGF0LnByb3RvGg5nYW1lcGxheS5w",
-            "cm90bxoLbWF0Y2gucHJvdG8aCnJvb20ucHJvdG8i3woKCEVudmVsb3BlEhIK",
-            "CnJlcXVlc3RfaWQYASABKA0SHQoFZXJyb3IYAiABKA4yDi5mcHMuRXJyb3JD",
-            "b2RlEiAKCHJlcV9waW5nGBAgASgLMgwuZnBzLlJlcVBpbmdIABIgCghyZXNf",
-            "cGluZxgRIAEoCzIMLmZwcy5SZXNQaW5nSAASKQoNcmVxX3Jvb21fbGlzdBhk",
-            "IAEoCzIQLmZwcy5SZXFSb29tTGlzdEgAEikKDXJlc19yb29tX2xpc3QYZSAB",
-            "KAsyEC5mcHMuUmVzUm9vbUxpc3RIABItCg9yZXFfY3JlYXRlX3Jvb20YZiAB",
-            "KAsyEi5mcHMuUmVxQ3JlYXRlUm9vbUgAEi0KD3Jlc19jcmVhdGVfcm9vbRhn",
-            "IAEoCzISLmZwcy5SZXNDcmVhdGVSb29tSAASKQoNcmVxX2pvaW5fcm9vbRho",
-            "IAEoCzIQLmZwcy5SZXFKb2luUm9vbUgAEikKDXJlc19qb2luX3Jvb20YaSAB",
-            "KAsyEC5mcHMuUmVzSm9pblJvb21IABIrCg5yZXFfbGVhdmVfcm9vbRhqIAEo",
-            "CzIRLmZwcy5SZXFMZWF2ZVJvb21IABIrCg5yZXNfbGVhdmVfcm9vbRhrIAEo",
-            "CzIRLmZwcy5SZXNMZWF2ZVJvb21IABI0ChNyZXFfc2V0X2xvYmJ5X3N0YXRl",
-            "GGwgASgLMhUuZnBzLlJlcVNldExvYmJ5U3RhdGVIABI0ChNyZXNfc2V0X2xv",
-            "YmJ5X3N0YXRlGG0gASgLMhUuZnBzLlJlc1NldExvYmJ5U3RhdGVIABI0ChNy",
-            "ZXNfZW50ZXJfcm9vbV9wdXNoGG4gASgLMhUuZnBzLlJlc0VudGVyUm9vbVB1",
-            "c2hIABI0ChNyZXNfbGVhdmVfcm9vbV9wdXNoGG8gASgLMhUuZnBzLlJlc0xl",
-            "YXZlUm9vbVB1c2hIABI2ChRyZXNfbG9iYnlfc3RhdGVfcHVzaBhwIAEoCzIW",
-            "LmZwcy5SZXNMb2JieVN0YXRlUHVzaEgAEjIKEnJlc19yb29tX2xpc3RfcHVz",
-            "aBhxIAEoCzIULmZwcy5SZXNSb29tTGlzdFB1c2hIABIhCghyZXFfY2hhdBjI",
-            "ASABKAsyDC5mcHMuUmVxQ2hhdEgAEiEKCHJlc19jaGF0GMkBIAEoCzIMLmZw",
-            "cy5SZXNDaGF0SAASKgoNcmVzX2NoYXRfcHVzaBjKASABKAsyEC5mcHMuUmVz",
-            "Q2hhdFB1c2hIABI3ChRyZXNfbWF0Y2hfc3RhdGVfcHVzaBisAiABKAsyFi5m",
-            "cHMuUmVzTWF0Y2hTdGF0ZVB1c2hIABIhCghyZXFfbW92ZRiQAyABKAsyDC5m",
-            "cHMuUmVxTW92ZUgAEiEKCHJlcV9maXJlGJEDIAEoCzIMLmZwcy5SZXFGaXJl",
-            "SAASJQoKcmVxX3JlbG9hZBiSAyABKAsyDi5mcHMuUmVxUmVsb2FkSAASJwoL",
-            "cmVxX3Jlc3Bhd24YkwMgASgLMg8uZnBzLlJlcVJlc3Bhd25IABIyChFyZXNf",
-            "c25hcHNob3RfcHVzaBiaAyABKAsyFC5mcHMuUmVzU25hcHNob3RQdXNoSAAS",
-            "LAoOcmVzX3NwYXduX3B1c2gYmwMgASgLMhEuZnBzLlJlc1NwYXduUHVzaEgA",
-            "Ei4KD3Jlc19idWxsZXRfcHVzaBicAyABKAsyEi5mcHMuUmVzQnVsbGV0UHVz",
-            "aEgAEigKDHJlc19oaXRfcHVzaBidAyABKAsyDy5mcHMuUmVzSGl0UHVzaEgA",
-            "EiwKDnJlc19kZWF0aF9wdXNoGJ4DIAEoCzIRLmZwcy5SZXNEZWF0aFB1c2hI",
-            "AEIJCgdwYXlsb2FkIiEKB1JlcVBpbmcSFgoOY2xpZW50X3RpbWVfbXMYASAB",
-            "KAQiOQoHUmVzUGluZxIWCg5jbGllbnRfdGltZV9tcxgBIAEoBBIWCg5zZXJ2",
-            "ZXJfdGltZV9tcxgCIAEoBCpzCglFcnJvckNvZGUSDgoKRVJST1JfTk9ORRAA",
-            "EhMKD0VSUk9SX01BTEZPUk1FRBABEhYKEkVSUk9SX1VOS05PV05fVFlQRRAC",
-            "EhUKEUVSUk9SX0JBRF9SRVFVRVNUEAMSEgoORVJST1JfSU5URVJOQUwQBEIR",
-            "SAGqAgxGcHMuUHJvdG9jb2xiBnByb3RvMw=="));
+            "Cg5lbnZlbG9wZS5wcm90bxIDZnBzGgphdXRoLnByb3RvGgpjaGF0LnByb3Rv",
+            "Gg5nYW1lcGxheS5wcm90bxoLbWF0Y2gucHJvdG8aCnJvb20ucHJvdG8i9gwK",
+            "CEVudmVsb3BlEhIKCnJlcXVlc3RfaWQYASABKA0SHQoFZXJyb3IYAiABKA4y",
+            "Di5mcHMuRXJyb3JDb2RlEiAKCHJlcV9waW5nGBAgASgLMgwuZnBzLlJlcVBp",
+            "bmdIABIgCghyZXNfcGluZxgRIAEoCzIMLmZwcy5SZXNQaW5nSAASKAoMcmVx",
+            "X3JlZ2lzdGVyGBQgASgLMhAuZnBzLlJlcVJlZ2lzdGVySAASKAoMcmVzX3Jl",
+            "Z2lzdGVyGBUgASgLMhAuZnBzLlJlc1JlZ2lzdGVySAASIgoJcmVxX2xvZ2lu",
+            "GBYgASgLMg0uZnBzLlJlcUxvZ2luSAASIgoJcmVzX2xvZ2luGBcgASgLMg0u",
+            "ZnBzLlJlc0xvZ2luSAASJAoKcmVxX2xvZ291dBgYIAEoCzIOLmZwcy5SZXFM",
+            "b2dvdXRIABIkCgpyZXNfbG9nb3V0GBkgASgLMg4uZnBzLlJlc0xvZ291dEgA",
+            "Ei0KD3Jlc19raWNrZWRfcHVzaBgaIAEoCzISLmZwcy5SZXNLaWNrZWRQdXNo",
+            "SAASKQoNcmVxX3Jvb21fbGlzdBhkIAEoCzIQLmZwcy5SZXFSb29tTGlzdEgA",
+            "EikKDXJlc19yb29tX2xpc3QYZSABKAsyEC5mcHMuUmVzUm9vbUxpc3RIABIt",
+            "Cg9yZXFfY3JlYXRlX3Jvb20YZiABKAsyEi5mcHMuUmVxQ3JlYXRlUm9vbUgA",
+            "Ei0KD3Jlc19jcmVhdGVfcm9vbRhnIAEoCzISLmZwcy5SZXNDcmVhdGVSb29t",
+            "SAASKQoNcmVxX2pvaW5fcm9vbRhoIAEoCzIQLmZwcy5SZXFKb2luUm9vbUgA",
+            "EikKDXJlc19qb2luX3Jvb20YaSABKAsyEC5mcHMuUmVzSm9pblJvb21IABIr",
+            "Cg5yZXFfbGVhdmVfcm9vbRhqIAEoCzIRLmZwcy5SZXFMZWF2ZVJvb21IABIr",
+            "Cg5yZXNfbGVhdmVfcm9vbRhrIAEoCzIRLmZwcy5SZXNMZWF2ZVJvb21IABI0",
+            "ChNyZXFfc2V0X2xvYmJ5X3N0YXRlGGwgASgLMhUuZnBzLlJlcVNldExvYmJ5",
+            "U3RhdGVIABI0ChNyZXNfc2V0X2xvYmJ5X3N0YXRlGG0gASgLMhUuZnBzLlJl",
+            "c1NldExvYmJ5U3RhdGVIABI0ChNyZXNfZW50ZXJfcm9vbV9wdXNoGG4gASgL",
+            "MhUuZnBzLlJlc0VudGVyUm9vbVB1c2hIABI0ChNyZXNfbGVhdmVfcm9vbV9w",
+            "dXNoGG8gASgLMhUuZnBzLlJlc0xlYXZlUm9vbVB1c2hIABI2ChRyZXNfbG9i",
+            "Ynlfc3RhdGVfcHVzaBhwIAEoCzIWLmZwcy5SZXNMb2JieVN0YXRlUHVzaEgA",
+            "EjIKEnJlc19yb29tX2xpc3RfcHVzaBhxIAEoCzIULmZwcy5SZXNSb29tTGlz",
+            "dFB1c2hIABIhCghyZXFfY2hhdBjIASABKAsyDC5mcHMuUmVxQ2hhdEgAEiEK",
+            "CHJlc19jaGF0GMkBIAEoCzIMLmZwcy5SZXNDaGF0SAASKgoNcmVzX2NoYXRf",
+            "cHVzaBjKASABKAsyEC5mcHMuUmVzQ2hhdFB1c2hIABI3ChRyZXNfbWF0Y2hf",
+            "c3RhdGVfcHVzaBisAiABKAsyFi5mcHMuUmVzTWF0Y2hTdGF0ZVB1c2hIABIh",
+            "CghyZXFfbW92ZRiQAyABKAsyDC5mcHMuUmVxTW92ZUgAEiEKCHJlcV9maXJl",
+            "GJEDIAEoCzIMLmZwcy5SZXFGaXJlSAASJQoKcmVxX3JlbG9hZBiSAyABKAsy",
+            "Di5mcHMuUmVxUmVsb2FkSAASJwoLcmVxX3Jlc3Bhd24YkwMgASgLMg8uZnBz",
+            "LlJlcVJlc3Bhd25IABIyChFyZXNfc25hcHNob3RfcHVzaBiaAyABKAsyFC5m",
+            "cHMuUmVzU25hcHNob3RQdXNoSAASLAoOcmVzX3NwYXduX3B1c2gYmwMgASgL",
+            "MhEuZnBzLlJlc1NwYXduUHVzaEgAEi4KD3Jlc19idWxsZXRfcHVzaBicAyAB",
+            "KAsyEi5mcHMuUmVzQnVsbGV0UHVzaEgAEigKDHJlc19oaXRfcHVzaBidAyAB",
+            "KAsyDy5mcHMuUmVzSGl0UHVzaEgAEiwKDnJlc19kZWF0aF9wdXNoGJ4DIAEo",
+            "CzIRLmZwcy5SZXNEZWF0aFB1c2hIAEIJCgdwYXlsb2FkIiEKB1JlcVBpbmcS",
+            "FgoOY2xpZW50X3RpbWVfbXMYASABKAQiOQoHUmVzUGluZxIWCg5jbGllbnRf",
+            "dGltZV9tcxgBIAEoBBIWCg5zZXJ2ZXJfdGltZV9tcxgCIAEoBCqQAQoJRXJy",
+            "b3JDb2RlEg4KCkVSUk9SX05PTkUQABITCg9FUlJPUl9NQUxGT1JNRUQQARIW",
+            "ChJFUlJPUl9VTktOT1dOX1RZUEUQAhIVChFFUlJPUl9CQURfUkVRVUVTVBAD",
+            "EhIKDkVSUk9SX0lOVEVSTkFMEAQSGwoXRVJST1JfTk9UX0FVVEhFTlRJQ0FU",
+            "RUQQBUIRSAGqAgxGcHMuUHJvdG9jb2xiBnByb3RvMw=="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
-          new pbr::FileDescriptor[] { global::Fps.Protocol.ChatReflection.Descriptor, global::Fps.Protocol.GameplayReflection.Descriptor, global::Fps.Protocol.MatchReflection.Descriptor, global::Fps.Protocol.RoomReflection.Descriptor, },
+          new pbr::FileDescriptor[] { global::Fps.Protocol.AuthReflection.Descriptor, global::Fps.Protocol.ChatReflection.Descriptor, global::Fps.Protocol.GameplayReflection.Descriptor, global::Fps.Protocol.MatchReflection.Descriptor, global::Fps.Protocol.RoomReflection.Descriptor, },
           new pbr::GeneratedClrTypeInfo(new[] {typeof(global::Fps.Protocol.ErrorCode), }, null, new pbr::GeneratedClrTypeInfo[] {
-            new pbr::GeneratedClrTypeInfo(typeof(global::Fps.Protocol.Envelope), global::Fps.Protocol.Envelope.Parser, new[]{ "RequestId", "Error", "ReqPing", "ResPing", "ReqRoomList", "ResRoomList", "ReqCreateRoom", "ResCreateRoom", "ReqJoinRoom", "ResJoinRoom", "ReqLeaveRoom", "ResLeaveRoom", "ReqSetLobbyState", "ResSetLobbyState", "ResEnterRoomPush", "ResLeaveRoomPush", "ResLobbyStatePush", "ResRoomListPush", "ReqChat", "ResChat", "ResChatPush", "ResMatchStatePush", "ReqMove", "ReqFire", "ReqReload", "ReqRespawn", "ResSnapshotPush", "ResSpawnPush", "ResBulletPush", "ResHitPush", "ResDeathPush" }, new[]{ "Payload" }, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Fps.Protocol.Envelope), global::Fps.Protocol.Envelope.Parser, new[]{ "RequestId", "Error", "ReqPing", "ResPing", "ReqRegister", "ResRegister", "ReqLogin", "ResLogin", "ReqLogout", "ResLogout", "ResKickedPush", "ReqRoomList", "ResRoomList", "ReqCreateRoom", "ResCreateRoom", "ReqJoinRoom", "ResJoinRoom", "ReqLeaveRoom", "ResLeaveRoom", "ReqSetLobbyState", "ResSetLobbyState", "ResEnterRoomPush", "ResLeaveRoomPush", "ResLobbyStatePush", "ResRoomListPush", "ReqChat", "ResChat", "ResChatPush", "ResMatchStatePush", "ReqMove", "ReqFire", "ReqReload", "ReqRespawn", "ResSnapshotPush", "ResSpawnPush", "ResBulletPush", "ResHitPush", "ResDeathPush" }, new[]{ "Payload" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Fps.Protocol.ReqPing), global::Fps.Protocol.ReqPing.Parser, new[]{ "ClientTimeMs" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Fps.Protocol.ResPing), global::Fps.Protocol.ResPing.Parser, new[]{ "ClientTimeMs", "ServerTimeMs" }, null, null, null, null)
           }));
@@ -95,6 +102,10 @@ namespace Fps.Protocol {
     /// Server-side failure.
     /// </summary>
     [pbr::OriginalName("ERROR_INTERNAL")] ErrorInternal = 4,
+    /// <summary>
+    /// Needs login first (P8, A71). Only ping, register and login work before.
+    /// </summary>
+    [pbr::OriginalName("ERROR_NOT_AUTHENTICATED")] ErrorNotAuthenticated = 5,
   }
 
   #endregion
@@ -142,6 +153,27 @@ namespace Fps.Protocol {
           break;
         case PayloadOneofCase.ResPing:
           ResPing = other.ResPing.Clone();
+          break;
+        case PayloadOneofCase.ReqRegister:
+          ReqRegister = other.ReqRegister.Clone();
+          break;
+        case PayloadOneofCase.ResRegister:
+          ResRegister = other.ResRegister.Clone();
+          break;
+        case PayloadOneofCase.ReqLogin:
+          ReqLogin = other.ReqLogin.Clone();
+          break;
+        case PayloadOneofCase.ResLogin:
+          ResLogin = other.ResLogin.Clone();
+          break;
+        case PayloadOneofCase.ReqLogout:
+          ReqLogout = other.ReqLogout.Clone();
+          break;
+        case PayloadOneofCase.ResLogout:
+          ResLogout = other.ResLogout.Clone();
+          break;
+        case PayloadOneofCase.ResKickedPush:
+          ResKickedPush = other.ResKickedPush.Clone();
           break;
         case PayloadOneofCase.ReqRoomList:
           ReqRoomList = other.ReqRoomList.Clone();
@@ -289,6 +321,96 @@ namespace Fps.Protocol {
       set {
         payload_ = value;
         payloadCase_ = value == null ? PayloadOneofCase.None : PayloadOneofCase.ResPing;
+      }
+    }
+
+    /// <summary>Field number for the "req_register" field.</summary>
+    public const int ReqRegisterFieldNumber = 20;
+    /// <summary>
+    /// Auth 20-29 (auth.proto, P8)
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Fps.Protocol.ReqRegister ReqRegister {
+      get { return payloadCase_ == PayloadOneofCase.ReqRegister ? (global::Fps.Protocol.ReqRegister) payload_ : null; }
+      set {
+        payload_ = value;
+        payloadCase_ = value == null ? PayloadOneofCase.None : PayloadOneofCase.ReqRegister;
+      }
+    }
+
+    /// <summary>Field number for the "res_register" field.</summary>
+    public const int ResRegisterFieldNumber = 21;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Fps.Protocol.ResRegister ResRegister {
+      get { return payloadCase_ == PayloadOneofCase.ResRegister ? (global::Fps.Protocol.ResRegister) payload_ : null; }
+      set {
+        payload_ = value;
+        payloadCase_ = value == null ? PayloadOneofCase.None : PayloadOneofCase.ResRegister;
+      }
+    }
+
+    /// <summary>Field number for the "req_login" field.</summary>
+    public const int ReqLoginFieldNumber = 22;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Fps.Protocol.ReqLogin ReqLogin {
+      get { return payloadCase_ == PayloadOneofCase.ReqLogin ? (global::Fps.Protocol.ReqLogin) payload_ : null; }
+      set {
+        payload_ = value;
+        payloadCase_ = value == null ? PayloadOneofCase.None : PayloadOneofCase.ReqLogin;
+      }
+    }
+
+    /// <summary>Field number for the "res_login" field.</summary>
+    public const int ResLoginFieldNumber = 23;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Fps.Protocol.ResLogin ResLogin {
+      get { return payloadCase_ == PayloadOneofCase.ResLogin ? (global::Fps.Protocol.ResLogin) payload_ : null; }
+      set {
+        payload_ = value;
+        payloadCase_ = value == null ? PayloadOneofCase.None : PayloadOneofCase.ResLogin;
+      }
+    }
+
+    /// <summary>Field number for the "req_logout" field.</summary>
+    public const int ReqLogoutFieldNumber = 24;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Fps.Protocol.ReqLogout ReqLogout {
+      get { return payloadCase_ == PayloadOneofCase.ReqLogout ? (global::Fps.Protocol.ReqLogout) payload_ : null; }
+      set {
+        payload_ = value;
+        payloadCase_ = value == null ? PayloadOneofCase.None : PayloadOneofCase.ReqLogout;
+      }
+    }
+
+    /// <summary>Field number for the "res_logout" field.</summary>
+    public const int ResLogoutFieldNumber = 25;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Fps.Protocol.ResLogout ResLogout {
+      get { return payloadCase_ == PayloadOneofCase.ResLogout ? (global::Fps.Protocol.ResLogout) payload_ : null; }
+      set {
+        payload_ = value;
+        payloadCase_ = value == null ? PayloadOneofCase.None : PayloadOneofCase.ResLogout;
+      }
+    }
+
+    /// <summary>Field number for the "res_kicked_push" field.</summary>
+    public const int ResKickedPushFieldNumber = 26;
+    /// <summary>
+    /// request_id 0, through ROUTER (per connection).
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Fps.Protocol.ResKickedPush ResKickedPush {
+      get { return payloadCase_ == PayloadOneofCase.ResKickedPush ? (global::Fps.Protocol.ResKickedPush) payload_ : null; }
+      set {
+        payload_ = value;
+        payloadCase_ = value == null ? PayloadOneofCase.None : PayloadOneofCase.ResKickedPush;
       }
     }
 
@@ -634,6 +756,13 @@ namespace Fps.Protocol {
       None = 0,
       ReqPing = 16,
       ResPing = 17,
+      ReqRegister = 20,
+      ResRegister = 21,
+      ReqLogin = 22,
+      ResLogin = 23,
+      ReqLogout = 24,
+      ResLogout = 25,
+      ResKickedPush = 26,
       ReqRoomList = 100,
       ResRoomList = 101,
       ReqCreateRoom = 102,
@@ -695,6 +824,13 @@ namespace Fps.Protocol {
       if (Error != other.Error) return false;
       if (!object.Equals(ReqPing, other.ReqPing)) return false;
       if (!object.Equals(ResPing, other.ResPing)) return false;
+      if (!object.Equals(ReqRegister, other.ReqRegister)) return false;
+      if (!object.Equals(ResRegister, other.ResRegister)) return false;
+      if (!object.Equals(ReqLogin, other.ReqLogin)) return false;
+      if (!object.Equals(ResLogin, other.ResLogin)) return false;
+      if (!object.Equals(ReqLogout, other.ReqLogout)) return false;
+      if (!object.Equals(ResLogout, other.ResLogout)) return false;
+      if (!object.Equals(ResKickedPush, other.ResKickedPush)) return false;
       if (!object.Equals(ReqRoomList, other.ReqRoomList)) return false;
       if (!object.Equals(ResRoomList, other.ResRoomList)) return false;
       if (!object.Equals(ReqCreateRoom, other.ReqCreateRoom)) return false;
@@ -734,6 +870,13 @@ namespace Fps.Protocol {
       if (Error != global::Fps.Protocol.ErrorCode.ErrorNone) hash ^= Error.GetHashCode();
       if (payloadCase_ == PayloadOneofCase.ReqPing) hash ^= ReqPing.GetHashCode();
       if (payloadCase_ == PayloadOneofCase.ResPing) hash ^= ResPing.GetHashCode();
+      if (payloadCase_ == PayloadOneofCase.ReqRegister) hash ^= ReqRegister.GetHashCode();
+      if (payloadCase_ == PayloadOneofCase.ResRegister) hash ^= ResRegister.GetHashCode();
+      if (payloadCase_ == PayloadOneofCase.ReqLogin) hash ^= ReqLogin.GetHashCode();
+      if (payloadCase_ == PayloadOneofCase.ResLogin) hash ^= ResLogin.GetHashCode();
+      if (payloadCase_ == PayloadOneofCase.ReqLogout) hash ^= ReqLogout.GetHashCode();
+      if (payloadCase_ == PayloadOneofCase.ResLogout) hash ^= ResLogout.GetHashCode();
+      if (payloadCase_ == PayloadOneofCase.ResKickedPush) hash ^= ResKickedPush.GetHashCode();
       if (payloadCase_ == PayloadOneofCase.ReqRoomList) hash ^= ReqRoomList.GetHashCode();
       if (payloadCase_ == PayloadOneofCase.ResRoomList) hash ^= ResRoomList.GetHashCode();
       if (payloadCase_ == PayloadOneofCase.ReqCreateRoom) hash ^= ReqCreateRoom.GetHashCode();
@@ -795,6 +938,34 @@ namespace Fps.Protocol {
       if (payloadCase_ == PayloadOneofCase.ResPing) {
         output.WriteRawTag(138, 1);
         output.WriteMessage(ResPing);
+      }
+      if (payloadCase_ == PayloadOneofCase.ReqRegister) {
+        output.WriteRawTag(162, 1);
+        output.WriteMessage(ReqRegister);
+      }
+      if (payloadCase_ == PayloadOneofCase.ResRegister) {
+        output.WriteRawTag(170, 1);
+        output.WriteMessage(ResRegister);
+      }
+      if (payloadCase_ == PayloadOneofCase.ReqLogin) {
+        output.WriteRawTag(178, 1);
+        output.WriteMessage(ReqLogin);
+      }
+      if (payloadCase_ == PayloadOneofCase.ResLogin) {
+        output.WriteRawTag(186, 1);
+        output.WriteMessage(ResLogin);
+      }
+      if (payloadCase_ == PayloadOneofCase.ReqLogout) {
+        output.WriteRawTag(194, 1);
+        output.WriteMessage(ReqLogout);
+      }
+      if (payloadCase_ == PayloadOneofCase.ResLogout) {
+        output.WriteRawTag(202, 1);
+        output.WriteMessage(ResLogout);
+      }
+      if (payloadCase_ == PayloadOneofCase.ResKickedPush) {
+        output.WriteRawTag(210, 1);
+        output.WriteMessage(ResKickedPush);
       }
       if (payloadCase_ == PayloadOneofCase.ReqRoomList) {
         output.WriteRawTag(162, 6);
@@ -930,6 +1101,34 @@ namespace Fps.Protocol {
         output.WriteRawTag(138, 1);
         output.WriteMessage(ResPing);
       }
+      if (payloadCase_ == PayloadOneofCase.ReqRegister) {
+        output.WriteRawTag(162, 1);
+        output.WriteMessage(ReqRegister);
+      }
+      if (payloadCase_ == PayloadOneofCase.ResRegister) {
+        output.WriteRawTag(170, 1);
+        output.WriteMessage(ResRegister);
+      }
+      if (payloadCase_ == PayloadOneofCase.ReqLogin) {
+        output.WriteRawTag(178, 1);
+        output.WriteMessage(ReqLogin);
+      }
+      if (payloadCase_ == PayloadOneofCase.ResLogin) {
+        output.WriteRawTag(186, 1);
+        output.WriteMessage(ResLogin);
+      }
+      if (payloadCase_ == PayloadOneofCase.ReqLogout) {
+        output.WriteRawTag(194, 1);
+        output.WriteMessage(ReqLogout);
+      }
+      if (payloadCase_ == PayloadOneofCase.ResLogout) {
+        output.WriteRawTag(202, 1);
+        output.WriteMessage(ResLogout);
+      }
+      if (payloadCase_ == PayloadOneofCase.ResKickedPush) {
+        output.WriteRawTag(210, 1);
+        output.WriteMessage(ResKickedPush);
+      }
       if (payloadCase_ == PayloadOneofCase.ReqRoomList) {
         output.WriteRawTag(162, 6);
         output.WriteMessage(ReqRoomList);
@@ -1060,6 +1259,27 @@ namespace Fps.Protocol {
       if (payloadCase_ == PayloadOneofCase.ResPing) {
         size += 2 + pb::CodedOutputStream.ComputeMessageSize(ResPing);
       }
+      if (payloadCase_ == PayloadOneofCase.ReqRegister) {
+        size += 2 + pb::CodedOutputStream.ComputeMessageSize(ReqRegister);
+      }
+      if (payloadCase_ == PayloadOneofCase.ResRegister) {
+        size += 2 + pb::CodedOutputStream.ComputeMessageSize(ResRegister);
+      }
+      if (payloadCase_ == PayloadOneofCase.ReqLogin) {
+        size += 2 + pb::CodedOutputStream.ComputeMessageSize(ReqLogin);
+      }
+      if (payloadCase_ == PayloadOneofCase.ResLogin) {
+        size += 2 + pb::CodedOutputStream.ComputeMessageSize(ResLogin);
+      }
+      if (payloadCase_ == PayloadOneofCase.ReqLogout) {
+        size += 2 + pb::CodedOutputStream.ComputeMessageSize(ReqLogout);
+      }
+      if (payloadCase_ == PayloadOneofCase.ResLogout) {
+        size += 2 + pb::CodedOutputStream.ComputeMessageSize(ResLogout);
+      }
+      if (payloadCase_ == PayloadOneofCase.ResKickedPush) {
+        size += 2 + pb::CodedOutputStream.ComputeMessageSize(ResKickedPush);
+      }
       if (payloadCase_ == PayloadOneofCase.ReqRoomList) {
         size += 2 + pb::CodedOutputStream.ComputeMessageSize(ReqRoomList);
       }
@@ -1171,6 +1391,48 @@ namespace Fps.Protocol {
             ResPing = new global::Fps.Protocol.ResPing();
           }
           ResPing.MergeFrom(other.ResPing);
+          break;
+        case PayloadOneofCase.ReqRegister:
+          if (ReqRegister == null) {
+            ReqRegister = new global::Fps.Protocol.ReqRegister();
+          }
+          ReqRegister.MergeFrom(other.ReqRegister);
+          break;
+        case PayloadOneofCase.ResRegister:
+          if (ResRegister == null) {
+            ResRegister = new global::Fps.Protocol.ResRegister();
+          }
+          ResRegister.MergeFrom(other.ResRegister);
+          break;
+        case PayloadOneofCase.ReqLogin:
+          if (ReqLogin == null) {
+            ReqLogin = new global::Fps.Protocol.ReqLogin();
+          }
+          ReqLogin.MergeFrom(other.ReqLogin);
+          break;
+        case PayloadOneofCase.ResLogin:
+          if (ResLogin == null) {
+            ResLogin = new global::Fps.Protocol.ResLogin();
+          }
+          ResLogin.MergeFrom(other.ResLogin);
+          break;
+        case PayloadOneofCase.ReqLogout:
+          if (ReqLogout == null) {
+            ReqLogout = new global::Fps.Protocol.ReqLogout();
+          }
+          ReqLogout.MergeFrom(other.ReqLogout);
+          break;
+        case PayloadOneofCase.ResLogout:
+          if (ResLogout == null) {
+            ResLogout = new global::Fps.Protocol.ResLogout();
+          }
+          ResLogout.MergeFrom(other.ResLogout);
+          break;
+        case PayloadOneofCase.ResKickedPush:
+          if (ResKickedPush == null) {
+            ResKickedPush = new global::Fps.Protocol.ResKickedPush();
+          }
+          ResKickedPush.MergeFrom(other.ResKickedPush);
           break;
         case PayloadOneofCase.ReqRoomList:
           if (ReqRoomList == null) {
@@ -1375,6 +1637,69 @@ namespace Fps.Protocol {
             }
             input.ReadMessage(subBuilder);
             ResPing = subBuilder;
+            break;
+          }
+          case 162: {
+            global::Fps.Protocol.ReqRegister subBuilder = new global::Fps.Protocol.ReqRegister();
+            if (payloadCase_ == PayloadOneofCase.ReqRegister) {
+              subBuilder.MergeFrom(ReqRegister);
+            }
+            input.ReadMessage(subBuilder);
+            ReqRegister = subBuilder;
+            break;
+          }
+          case 170: {
+            global::Fps.Protocol.ResRegister subBuilder = new global::Fps.Protocol.ResRegister();
+            if (payloadCase_ == PayloadOneofCase.ResRegister) {
+              subBuilder.MergeFrom(ResRegister);
+            }
+            input.ReadMessage(subBuilder);
+            ResRegister = subBuilder;
+            break;
+          }
+          case 178: {
+            global::Fps.Protocol.ReqLogin subBuilder = new global::Fps.Protocol.ReqLogin();
+            if (payloadCase_ == PayloadOneofCase.ReqLogin) {
+              subBuilder.MergeFrom(ReqLogin);
+            }
+            input.ReadMessage(subBuilder);
+            ReqLogin = subBuilder;
+            break;
+          }
+          case 186: {
+            global::Fps.Protocol.ResLogin subBuilder = new global::Fps.Protocol.ResLogin();
+            if (payloadCase_ == PayloadOneofCase.ResLogin) {
+              subBuilder.MergeFrom(ResLogin);
+            }
+            input.ReadMessage(subBuilder);
+            ResLogin = subBuilder;
+            break;
+          }
+          case 194: {
+            global::Fps.Protocol.ReqLogout subBuilder = new global::Fps.Protocol.ReqLogout();
+            if (payloadCase_ == PayloadOneofCase.ReqLogout) {
+              subBuilder.MergeFrom(ReqLogout);
+            }
+            input.ReadMessage(subBuilder);
+            ReqLogout = subBuilder;
+            break;
+          }
+          case 202: {
+            global::Fps.Protocol.ResLogout subBuilder = new global::Fps.Protocol.ResLogout();
+            if (payloadCase_ == PayloadOneofCase.ResLogout) {
+              subBuilder.MergeFrom(ResLogout);
+            }
+            input.ReadMessage(subBuilder);
+            ResLogout = subBuilder;
+            break;
+          }
+          case 210: {
+            global::Fps.Protocol.ResKickedPush subBuilder = new global::Fps.Protocol.ResKickedPush();
+            if (payloadCase_ == PayloadOneofCase.ResKickedPush) {
+              subBuilder.MergeFrom(ResKickedPush);
+            }
+            input.ReadMessage(subBuilder);
+            ResKickedPush = subBuilder;
             break;
           }
           case 802: {
@@ -1659,6 +1984,69 @@ namespace Fps.Protocol {
             }
             input.ReadMessage(subBuilder);
             ResPing = subBuilder;
+            break;
+          }
+          case 162: {
+            global::Fps.Protocol.ReqRegister subBuilder = new global::Fps.Protocol.ReqRegister();
+            if (payloadCase_ == PayloadOneofCase.ReqRegister) {
+              subBuilder.MergeFrom(ReqRegister);
+            }
+            input.ReadMessage(subBuilder);
+            ReqRegister = subBuilder;
+            break;
+          }
+          case 170: {
+            global::Fps.Protocol.ResRegister subBuilder = new global::Fps.Protocol.ResRegister();
+            if (payloadCase_ == PayloadOneofCase.ResRegister) {
+              subBuilder.MergeFrom(ResRegister);
+            }
+            input.ReadMessage(subBuilder);
+            ResRegister = subBuilder;
+            break;
+          }
+          case 178: {
+            global::Fps.Protocol.ReqLogin subBuilder = new global::Fps.Protocol.ReqLogin();
+            if (payloadCase_ == PayloadOneofCase.ReqLogin) {
+              subBuilder.MergeFrom(ReqLogin);
+            }
+            input.ReadMessage(subBuilder);
+            ReqLogin = subBuilder;
+            break;
+          }
+          case 186: {
+            global::Fps.Protocol.ResLogin subBuilder = new global::Fps.Protocol.ResLogin();
+            if (payloadCase_ == PayloadOneofCase.ResLogin) {
+              subBuilder.MergeFrom(ResLogin);
+            }
+            input.ReadMessage(subBuilder);
+            ResLogin = subBuilder;
+            break;
+          }
+          case 194: {
+            global::Fps.Protocol.ReqLogout subBuilder = new global::Fps.Protocol.ReqLogout();
+            if (payloadCase_ == PayloadOneofCase.ReqLogout) {
+              subBuilder.MergeFrom(ReqLogout);
+            }
+            input.ReadMessage(subBuilder);
+            ReqLogout = subBuilder;
+            break;
+          }
+          case 202: {
+            global::Fps.Protocol.ResLogout subBuilder = new global::Fps.Protocol.ResLogout();
+            if (payloadCase_ == PayloadOneofCase.ResLogout) {
+              subBuilder.MergeFrom(ResLogout);
+            }
+            input.ReadMessage(subBuilder);
+            ResLogout = subBuilder;
+            break;
+          }
+          case 210: {
+            global::Fps.Protocol.ResKickedPush subBuilder = new global::Fps.Protocol.ResKickedPush();
+            if (payloadCase_ == PayloadOneofCase.ResKickedPush) {
+              subBuilder.MergeFrom(ResKickedPush);
+            }
+            input.ReadMessage(subBuilder);
+            ResKickedPush = subBuilder;
             break;
           }
           case 802: {

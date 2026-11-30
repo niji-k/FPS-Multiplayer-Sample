@@ -10,6 +10,7 @@ namespace Fps.Net
     /// Client-side lobby and room state on top of <see cref="NetClient"/> (tasks C3, C4).
     /// Keeps the lobby list and the current room in sync with replies and pushes (schema P3).
     /// Drops back to the lobby list when the server no longer has this client in its room (A6).
+    /// Identity is the logged-in account (C13, A71): the server fills in the nickname; no name is sent.
     /// All callbacks take an error message: null means success.
     /// </summary>
     [RequireComponent(typeof(NetClient))]
@@ -17,21 +18,8 @@ namespace Fps.Net
     public sealed class RoomSession : MonoBehaviour
     {
         public const int MaxRoomNameBytes = 32;
-        public const int MaxDisplayNameBytes = 16;
-        private const string DisplayNameKey = "fps.displayName";
 
         public static RoomSession Instance { get; private set; }
-
-        /// <summary>Provisional identity (D2 open): a display name stored in PlayerPrefs.</summary>
-        public string DisplayName
-        {
-            get => displayName;
-            set
-            {
-                displayName = (value ?? string.Empty).Trim();
-                PlayerPrefs.SetString(DisplayNameKey, displayName);
-            }
-        }
 
         public IReadOnlyList<RoomSummary> Rooms => rooms;
         /// <summary>The room this client is in, or null. Players are kept in join order.</summary>
@@ -64,7 +52,7 @@ namespace Fps.Net
         public GameConfig JoinGameConfig { get; private set; }
 
         private NetClient net;
-        private string displayName;
+        private AuthSession auth;
         private readonly List<RoomSummary> rooms = new List<RoomSummary>();
 
         // Join in flight: pushes for this room arrive on the SUB socket before the reply may,
@@ -83,9 +71,9 @@ namespace Fps.Net
             if (Instance != null && Instance != this) return; // NetClient destroys the duplicate object.
             Instance = this;
             net = GetComponent<NetClient>();
-            displayName = PlayerPrefs.GetString(DisplayNameKey, string.Empty);
-            if (string.IsNullOrEmpty(displayName))
-                DisplayName = "Player" + UnityEngine.Random.Range(1000, 10000);
+            // MainMenu.unity is not edited for this (A44), so the auth component is added here (A61).
+            auth = GetComponent<AuthSession>();
+            if (auth == null) auth = gameObject.AddComponent<AuthSession>();
         }
 
         private void Start()
@@ -93,12 +81,12 @@ namespace Fps.Net
             if (Instance != this) return;
             net.PushReceived += OnPush;
             net.ConnectionChanged += OnConnectionChanged;
+            auth.LoggedInChanged += OnLoggedInChanged;
             net.Subscribe(NetClient.GlobalTopic);
-            // Leave the room when Play Mode stops or the app quits; otherwise the server keeps
-            // this player in the room until it detects the disconnect (S9).
-            net.FarewellProvider = () => CurrentRoom != null || joiningRoomId != 0
-                ? new Envelope { ReqLeaveRoom = new ReqLeaveRoom() }
-                : null;
+            // Log out (which leaves the room, A70) when Play Mode stops or the app quits; otherwise the
+            // server keeps this account online and in the room until it detects the disconnect (S9).
+            net.FarewellProvider = () => auth.Farewell()
+                ?? (CurrentRoom != null || joiningRoomId != 0 ? new Envelope { ReqLeaveRoom = new ReqLeaveRoom() } : null);
         }
 
         private void OnDestroy()
@@ -106,18 +94,28 @@ namespace Fps.Net
             if (Instance != this) return;
             net.PushReceived -= OnPush;
             net.ConnectionChanged -= OnConnectionChanged;
+            if (auth != null) auth.LoggedInChanged -= OnLoggedInChanged;
             Instance = null;
         }
 
+        private bool LoggedIn => auth != null && auth.LoggedIn;
+
         private void OnConnectionChanged(bool connected)
         {
-            if (connected) RefreshRooms();
+            if (connected && LoggedIn) RefreshRooms();
+        }
+
+        private void OnLoggedInChanged()
+        {
+            if (LoggedIn) RefreshRooms();
         }
 
         // ---------- Requests ----------
 
         public void RefreshRooms(Action<string> onDone = null)
         {
+            // Every request but ping/register/login needs a login (A71).
+            if (!LoggedIn) { onDone?.Invoke("Not logged in."); return; }
             net.Send(new Envelope { ReqRoomList = new ReqRoomList() }, reply =>
             {
                 string error = CheckReply(reply, Envelope.PayloadOneofCase.ResRoomList);
@@ -129,13 +127,12 @@ namespace Fps.Net
         public void CreateRoom(string roomName, Action<string> onDone)
         {
             roomName = (roomName ?? string.Empty).Trim();
-            string error = ValidateName(roomName, MaxRoomNameBytes, "Lobby name")
-                           ?? ValidateName(DisplayName, MaxDisplayNameBytes, "Your name");
+            string error = ValidateName(roomName, MaxRoomNameBytes, "Lobby name");
             if (error != null || !TryBeginBusy(out error)) { onDone?.Invoke(error); return; }
 
             var request = new Envelope
             {
-                ReqCreateRoom = new ReqCreateRoom { RoomName = roomName, DisplayName = DisplayName }
+                ReqCreateRoom = new ReqCreateRoom { RoomName = roomName }
             };
             SendWithLeaveRetry(request, Envelope.PayloadOneofCase.ResCreateRoom, reply =>
             {
@@ -148,8 +145,7 @@ namespace Fps.Net
 
         public void JoinRoom(uint roomId, Action<string> onDone)
         {
-            string error = ValidateName(DisplayName, MaxDisplayNameBytes, "Your name");
-            if (error != null || !TryBeginBusy(out error)) { onDone?.Invoke(error); return; }
+            if (!TryBeginBusy(out string error)) { onDone?.Invoke(error); return; }
 
             // Subscribe first, so pushes sent while the join is processed are not lost.
             joiningRoomId = roomId;
@@ -158,7 +154,7 @@ namespace Fps.Net
 
             var request = new Envelope
             {
-                ReqJoinRoom = new ReqJoinRoom { RoomId = roomId, DisplayName = DisplayName }
+                ReqJoinRoom = new ReqJoinRoom { RoomId = roomId }
             };
             SendWithLeaveRetry(request, Envelope.PayloadOneofCase.ResJoinRoom, reply =>
             {
@@ -214,6 +210,21 @@ namespace Fps.Net
             return notice;
         }
 
+        /// <summary>
+        /// The session ended (logout, kick, lost connection; C13): forget the room and any join in
+        /// flight without a request. The server has already removed this client from its room.
+        /// </summary>
+        public void ResetLocal()
+        {
+            if (joiningRoomId != 0 && (CurrentRoom == null || CurrentRoom.RoomId != joiningRoomId))
+                net.Unsubscribe(NetClient.RoomTopic(joiningRoomId));
+            joiningRoomId = 0;
+            bufferedPushes.Clear();
+            leaving = false;
+            pendingNotice = null;
+            if (CurrentRoom != null) ClearRoom();
+        }
+
         private void ClearRoom()
         {
             net.Unsubscribe(NetClient.RoomTopic(CurrentRoom.RoomId));
@@ -265,6 +276,7 @@ namespace Fps.Net
         {
             error = Busy ? "Please wait for the previous request."
                   : !net.IsConnected ? "Server not reachable."
+                  : !LoggedIn ? "Not logged in."
                   : null;
             if (error != null) return false;
             Busy = true;
@@ -310,6 +322,14 @@ namespace Fps.Net
         private void EnterRoom(RoomInfo room, uint myPlayerId, IReadOnlyList<ChatMessage> recentChat,
             MatchState match, GameConfig game)
         {
+            if (!LoggedIn)
+            {
+                // The session ended while the create/join was in flight; the server dropped us already.
+                net.Unsubscribe(NetClient.RoomTopic(room.RoomId));
+                joiningRoomId = 0;
+                bufferedPushes.Clear();
+                return;
+            }
             CurrentRoom = room.Clone();
             MyPlayerId = myPlayerId;
             JoinMatch = match?.Clone();
@@ -467,7 +487,7 @@ namespace Fps.Net
                 case RoomResult.RoomAlreadyInRoom: return "You are already in a lobby.";
                 case RoomResult.RoomNotInRoom: return "You are not in a lobby.";
                 case RoomResult.RoomInvalidRoomName: return $"Lobby name must be 1-{MaxRoomNameBytes} bytes.";
-                case RoomResult.RoomInvalidDisplayName: return $"Your name must be 1-{MaxDisplayNameBytes} bytes.";
+                case RoomResult.RoomInvalidDisplayName: return "Your nickname is not valid.";
                 case RoomResult.RoomInvalidMaxPlayers: return "Invalid player limit.";
                 case RoomResult.RoomInvalidCharacter: return "Pick a character first.";
                 default: return $"Request failed: {result}.";

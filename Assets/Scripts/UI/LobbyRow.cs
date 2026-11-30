@@ -23,7 +23,7 @@ public class LobbyRow : MonoBehaviour, IPointerClickHandler
     public void Bind(RoomSummary room)
     {
         Room = room;
-        nameText.text = room.Name;
+        PlayerText.Set(nameText, room.Name); // Player-supplied (A68).
         playersText.text = $"{room.PlayerCount}/{room.MaxPlayers} playing";
         membersText.text = $"{room.MemberCount} inside";
     }

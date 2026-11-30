@@ -109,7 +109,7 @@ public class RoomScreen : MonoBehaviour
             return;
         }
 
-        titleText.text = room.Name;
+        PlayerText.Set(titleText, room.Name); // A68
         infoText.text = InfoLine(room);
 
         while (rows.Count < room.Players.Count) rows.Add(Instantiate(playerRowPrefab, playerContent));

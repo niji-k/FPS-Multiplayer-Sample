@@ -36,6 +36,7 @@ public class ChatView : MonoBehaviour
         input.onSubmit.AddListener(_ => Send());
         input.onValueChanged.AddListener(OnInputChanged);
         input.lineType = TMP_InputField.LineType.SingleLine;
+        PlayerText.Plain(input); // A68
         // Chars are at most 4 UTF-8 bytes; the byte limit itself is enforced in OnInputChanged.
         input.characterLimit = ChatSession.MaxTextBytes;
         input.onFocusSelectAll = false;
@@ -180,7 +181,7 @@ public class ChatView : MonoBehaviour
     {
         TMP_Text line = Instantiate(linePrefab, content);
         // Rich text is off on the prefab, so names and messages cannot inject tags.
-        line.text = entry.IsSystem ? entry.Text : $"{entry.Name}: {entry.Text}";
+        PlayerText.Set(line, entry.IsSystem ? entry.Text : $"{entry.Name}: {entry.Text}"); // A68
         line.color = entry.IsSystem ? systemColor : messageColor;
         line.fontStyle = entry.IsSystem ? FontStyles.Italic : FontStyles.Normal;
         lines.Add(line);

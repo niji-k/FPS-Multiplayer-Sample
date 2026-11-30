@@ -18,6 +18,7 @@ public class MakeLobbyDialog : MonoBehaviour
         createButton.onClick.AddListener(Submit);
         cancelButton.onClick.AddListener(Close);
         nameInput.onSubmit.AddListener(_ => Submit());
+        PlayerText.Plain(nameInput); // The default name contains the nickname (A68).
     }
 
     public void Open(string defaultName, Action<string> submit)

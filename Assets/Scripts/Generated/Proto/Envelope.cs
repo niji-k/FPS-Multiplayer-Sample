@@ -25,54 +25,56 @@ namespace Fps.Protocol {
       byte[] descriptorData = global::System.Convert.FromBase64String(
           string.Concat(
             "Cg5lbnZlbG9wZS5wcm90bxIDZnBzGgphdXRoLnByb3RvGgpjaGF0LnByb3Rv",
-            "Gg5nYW1lcGxheS5wcm90bxoLbWF0Y2gucHJvdG8aCnJvb20ucHJvdG8i9gwK",
-            "CEVudmVsb3BlEhIKCnJlcXVlc3RfaWQYASABKA0SHQoFZXJyb3IYAiABKA4y",
-            "Di5mcHMuRXJyb3JDb2RlEiAKCHJlcV9waW5nGBAgASgLMgwuZnBzLlJlcVBp",
-            "bmdIABIgCghyZXNfcGluZxgRIAEoCzIMLmZwcy5SZXNQaW5nSAASKAoMcmVx",
-            "X3JlZ2lzdGVyGBQgASgLMhAuZnBzLlJlcVJlZ2lzdGVySAASKAoMcmVzX3Jl",
-            "Z2lzdGVyGBUgASgLMhAuZnBzLlJlc1JlZ2lzdGVySAASIgoJcmVxX2xvZ2lu",
-            "GBYgASgLMg0uZnBzLlJlcUxvZ2luSAASIgoJcmVzX2xvZ2luGBcgASgLMg0u",
-            "ZnBzLlJlc0xvZ2luSAASJAoKcmVxX2xvZ291dBgYIAEoCzIOLmZwcy5SZXFM",
-            "b2dvdXRIABIkCgpyZXNfbG9nb3V0GBkgASgLMg4uZnBzLlJlc0xvZ291dEgA",
-            "Ei0KD3Jlc19raWNrZWRfcHVzaBgaIAEoCzISLmZwcy5SZXNLaWNrZWRQdXNo",
-            "SAASKQoNcmVxX3Jvb21fbGlzdBhkIAEoCzIQLmZwcy5SZXFSb29tTGlzdEgA",
-            "EikKDXJlc19yb29tX2xpc3QYZSABKAsyEC5mcHMuUmVzUm9vbUxpc3RIABIt",
-            "Cg9yZXFfY3JlYXRlX3Jvb20YZiABKAsyEi5mcHMuUmVxQ3JlYXRlUm9vbUgA",
-            "Ei0KD3Jlc19jcmVhdGVfcm9vbRhnIAEoCzISLmZwcy5SZXNDcmVhdGVSb29t",
-            "SAASKQoNcmVxX2pvaW5fcm9vbRhoIAEoCzIQLmZwcy5SZXFKb2luUm9vbUgA",
-            "EikKDXJlc19qb2luX3Jvb20YaSABKAsyEC5mcHMuUmVzSm9pblJvb21IABIr",
-            "Cg5yZXFfbGVhdmVfcm9vbRhqIAEoCzIRLmZwcy5SZXFMZWF2ZVJvb21IABIr",
-            "Cg5yZXNfbGVhdmVfcm9vbRhrIAEoCzIRLmZwcy5SZXNMZWF2ZVJvb21IABI0",
-            "ChNyZXFfc2V0X2xvYmJ5X3N0YXRlGGwgASgLMhUuZnBzLlJlcVNldExvYmJ5",
-            "U3RhdGVIABI0ChNyZXNfc2V0X2xvYmJ5X3N0YXRlGG0gASgLMhUuZnBzLlJl",
-            "c1NldExvYmJ5U3RhdGVIABI0ChNyZXNfZW50ZXJfcm9vbV9wdXNoGG4gASgL",
-            "MhUuZnBzLlJlc0VudGVyUm9vbVB1c2hIABI0ChNyZXNfbGVhdmVfcm9vbV9w",
-            "dXNoGG8gASgLMhUuZnBzLlJlc0xlYXZlUm9vbVB1c2hIABI2ChRyZXNfbG9i",
-            "Ynlfc3RhdGVfcHVzaBhwIAEoCzIWLmZwcy5SZXNMb2JieVN0YXRlUHVzaEgA",
-            "EjIKEnJlc19yb29tX2xpc3RfcHVzaBhxIAEoCzIULmZwcy5SZXNSb29tTGlz",
-            "dFB1c2hIABIhCghyZXFfY2hhdBjIASABKAsyDC5mcHMuUmVxQ2hhdEgAEiEK",
-            "CHJlc19jaGF0GMkBIAEoCzIMLmZwcy5SZXNDaGF0SAASKgoNcmVzX2NoYXRf",
-            "cHVzaBjKASABKAsyEC5mcHMuUmVzQ2hhdFB1c2hIABI3ChRyZXNfbWF0Y2hf",
-            "c3RhdGVfcHVzaBisAiABKAsyFi5mcHMuUmVzTWF0Y2hTdGF0ZVB1c2hIABIh",
-            "CghyZXFfbW92ZRiQAyABKAsyDC5mcHMuUmVxTW92ZUgAEiEKCHJlcV9maXJl",
-            "GJEDIAEoCzIMLmZwcy5SZXFGaXJlSAASJQoKcmVxX3JlbG9hZBiSAyABKAsy",
-            "Di5mcHMuUmVxUmVsb2FkSAASJwoLcmVxX3Jlc3Bhd24YkwMgASgLMg8uZnBz",
-            "LlJlcVJlc3Bhd25IABIyChFyZXNfc25hcHNob3RfcHVzaBiaAyABKAsyFC5m",
-            "cHMuUmVzU25hcHNob3RQdXNoSAASLAoOcmVzX3NwYXduX3B1c2gYmwMgASgL",
-            "MhEuZnBzLlJlc1NwYXduUHVzaEgAEi4KD3Jlc19idWxsZXRfcHVzaBicAyAB",
-            "KAsyEi5mcHMuUmVzQnVsbGV0UHVzaEgAEigKDHJlc19oaXRfcHVzaBidAyAB",
-            "KAsyDy5mcHMuUmVzSGl0UHVzaEgAEiwKDnJlc19kZWF0aF9wdXNoGJ4DIAEo",
-            "CzIRLmZwcy5SZXNEZWF0aFB1c2hIAEIJCgdwYXlsb2FkIiEKB1JlcVBpbmcS",
-            "FgoOY2xpZW50X3RpbWVfbXMYASABKAQiOQoHUmVzUGluZxIWCg5jbGllbnRf",
-            "dGltZV9tcxgBIAEoBBIWCg5zZXJ2ZXJfdGltZV9tcxgCIAEoBCqQAQoJRXJy",
-            "b3JDb2RlEg4KCkVSUk9SX05PTkUQABITCg9FUlJPUl9NQUxGT1JNRUQQARIW",
-            "ChJFUlJPUl9VTktOT1dOX1RZUEUQAhIVChFFUlJPUl9CQURfUkVRVUVTVBAD",
-            "EhIKDkVSUk9SX0lOVEVSTkFMEAQSGwoXRVJST1JfTk9UX0FVVEhFTlRJQ0FU",
-            "RUQQBUIRSAGqAgxGcHMuUHJvdG9jb2xiBnByb3RvMw=="));
+            "Gg5nYW1lcGxheS5wcm90bxoLbWF0Y2gucHJvdG8aDXJhbmtpbmcucHJvdG8a",
+            "CnJvb20ucHJvdG8iyA0KCEVudmVsb3BlEhIKCnJlcXVlc3RfaWQYASABKA0S",
+            "HQoFZXJyb3IYAiABKA4yDi5mcHMuRXJyb3JDb2RlEiAKCHJlcV9waW5nGBAg",
+            "ASgLMgwuZnBzLlJlcVBpbmdIABIgCghyZXNfcGluZxgRIAEoCzIMLmZwcy5S",
+            "ZXNQaW5nSAASKAoMcmVxX3JlZ2lzdGVyGBQgASgLMhAuZnBzLlJlcVJlZ2lz",
+            "dGVySAASKAoMcmVzX3JlZ2lzdGVyGBUgASgLMhAuZnBzLlJlc1JlZ2lzdGVy",
+            "SAASIgoJcmVxX2xvZ2luGBYgASgLMg0uZnBzLlJlcUxvZ2luSAASIgoJcmVz",
+            "X2xvZ2luGBcgASgLMg0uZnBzLlJlc0xvZ2luSAASJAoKcmVxX2xvZ291dBgY",
+            "IAEoCzIOLmZwcy5SZXFMb2dvdXRIABIkCgpyZXNfbG9nb3V0GBkgASgLMg4u",
+            "ZnBzLlJlc0xvZ291dEgAEi0KD3Jlc19raWNrZWRfcHVzaBgaIAEoCzISLmZw",
+            "cy5SZXNLaWNrZWRQdXNoSAASKQoNcmVxX3Jvb21fbGlzdBhkIAEoCzIQLmZw",
+            "cy5SZXFSb29tTGlzdEgAEikKDXJlc19yb29tX2xpc3QYZSABKAsyEC5mcHMu",
+            "UmVzUm9vbUxpc3RIABItCg9yZXFfY3JlYXRlX3Jvb20YZiABKAsyEi5mcHMu",
+            "UmVxQ3JlYXRlUm9vbUgAEi0KD3Jlc19jcmVhdGVfcm9vbRhnIAEoCzISLmZw",
+            "cy5SZXNDcmVhdGVSb29tSAASKQoNcmVxX2pvaW5fcm9vbRhoIAEoCzIQLmZw",
+            "cy5SZXFKb2luUm9vbUgAEikKDXJlc19qb2luX3Jvb20YaSABKAsyEC5mcHMu",
+            "UmVzSm9pblJvb21IABIrCg5yZXFfbGVhdmVfcm9vbRhqIAEoCzIRLmZwcy5S",
+            "ZXFMZWF2ZVJvb21IABIrCg5yZXNfbGVhdmVfcm9vbRhrIAEoCzIRLmZwcy5S",
+            "ZXNMZWF2ZVJvb21IABI0ChNyZXFfc2V0X2xvYmJ5X3N0YXRlGGwgASgLMhUu",
+            "ZnBzLlJlcVNldExvYmJ5U3RhdGVIABI0ChNyZXNfc2V0X2xvYmJ5X3N0YXRl",
+            "GG0gASgLMhUuZnBzLlJlc1NldExvYmJ5U3RhdGVIABI0ChNyZXNfZW50ZXJf",
+            "cm9vbV9wdXNoGG4gASgLMhUuZnBzLlJlc0VudGVyUm9vbVB1c2hIABI0ChNy",
+            "ZXNfbGVhdmVfcm9vbV9wdXNoGG8gASgLMhUuZnBzLlJlc0xlYXZlUm9vbVB1",
+            "c2hIABI2ChRyZXNfbG9iYnlfc3RhdGVfcHVzaBhwIAEoCzIWLmZwcy5SZXNM",
+            "b2JieVN0YXRlUHVzaEgAEjIKEnJlc19yb29tX2xpc3RfcHVzaBhxIAEoCzIU",
+            "LmZwcy5SZXNSb29tTGlzdFB1c2hIABIhCghyZXFfY2hhdBjIASABKAsyDC5m",
+            "cHMuUmVxQ2hhdEgAEiEKCHJlc19jaGF0GMkBIAEoCzIMLmZwcy5SZXNDaGF0",
+            "SAASKgoNcmVzX2NoYXRfcHVzaBjKASABKAsyEC5mcHMuUmVzQ2hhdFB1c2hI",
+            "ABI3ChRyZXNfbWF0Y2hfc3RhdGVfcHVzaBisAiABKAsyFi5mcHMuUmVzTWF0",
+            "Y2hTdGF0ZVB1c2hIABIhCghyZXFfbW92ZRiQAyABKAsyDC5mcHMuUmVxTW92",
+            "ZUgAEiEKCHJlcV9maXJlGJEDIAEoCzIMLmZwcy5SZXFGaXJlSAASJQoKcmVx",
+            "X3JlbG9hZBiSAyABKAsyDi5mcHMuUmVxUmVsb2FkSAASJwoLcmVxX3Jlc3Bh",
+            "d24YkwMgASgLMg8uZnBzLlJlcVJlc3Bhd25IABIyChFyZXNfc25hcHNob3Rf",
+            "cHVzaBiaAyABKAsyFC5mcHMuUmVzU25hcHNob3RQdXNoSAASLAoOcmVzX3Nw",
+            "YXduX3B1c2gYmwMgASgLMhEuZnBzLlJlc1NwYXduUHVzaEgAEi4KD3Jlc19i",
+            "dWxsZXRfcHVzaBicAyABKAsyEi5mcHMuUmVzQnVsbGV0UHVzaEgAEigKDHJl",
+            "c19oaXRfcHVzaBidAyABKAsyDy5mcHMuUmVzSGl0UHVzaEgAEiwKDnJlc19k",
+            "ZWF0aF9wdXNoGJ4DIAEoCzIRLmZwcy5SZXNEZWF0aFB1c2hIABInCgtyZXFf",
+            "cmFua2luZxj0AyABKAsyDy5mcHMuUmVxUmFua2luZ0gAEicKC3Jlc19yYW5r",
+            "aW5nGPUDIAEoCzIPLmZwcy5SZXNSYW5raW5nSABCCQoHcGF5bG9hZCIhCgdS",
+            "ZXFQaW5nEhYKDmNsaWVudF90aW1lX21zGAEgASgEIjkKB1Jlc1BpbmcSFgoO",
+            "Y2xpZW50X3RpbWVfbXMYASABKAQSFgoOc2VydmVyX3RpbWVfbXMYAiABKAQq",
+            "kAEKCUVycm9yQ29kZRIOCgpFUlJPUl9OT05FEAASEwoPRVJST1JfTUFMRk9S",
+            "TUVEEAESFgoSRVJST1JfVU5LTk9XTl9UWVBFEAISFQoRRVJST1JfQkFEX1JF",
+            "UVVFU1QQAxISCg5FUlJPUl9JTlRFUk5BTBAEEhsKF0VSUk9SX05PVF9BVVRI",
+            "RU5USUNBVEVEEAVCEUgBqgIMRnBzLlByb3RvY29sYgZwcm90bzM="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
-          new pbr::FileDescriptor[] { global::Fps.Protocol.AuthReflection.Descriptor, global::Fps.Protocol.ChatReflection.Descriptor, global::Fps.Protocol.GameplayReflection.Descriptor, global::Fps.Protocol.MatchReflection.Descriptor, global::Fps.Protocol.RoomReflection.Descriptor, },
+          new pbr::FileDescriptor[] { global::Fps.Protocol.AuthReflection.Descriptor, global::Fps.Protocol.ChatReflection.Descriptor, global::Fps.Protocol.GameplayReflection.Descriptor, global::Fps.Protocol.MatchReflection.Descriptor, global::Fps.Protocol.RankingReflection.Descriptor, global::Fps.Protocol.RoomReflection.Descriptor, },
           new pbr::GeneratedClrTypeInfo(new[] {typeof(global::Fps.Protocol.ErrorCode), }, null, new pbr::GeneratedClrTypeInfo[] {
-            new pbr::GeneratedClrTypeInfo(typeof(global::Fps.Protocol.Envelope), global::Fps.Protocol.Envelope.Parser, new[]{ "RequestId", "Error", "ReqPing", "ResPing", "ReqRegister", "ResRegister", "ReqLogin", "ResLogin", "ReqLogout", "ResLogout", "ResKickedPush", "ReqRoomList", "ResRoomList", "ReqCreateRoom", "ResCreateRoom", "ReqJoinRoom", "ResJoinRoom", "ReqLeaveRoom", "ResLeaveRoom", "ReqSetLobbyState", "ResSetLobbyState", "ResEnterRoomPush", "ResLeaveRoomPush", "ResLobbyStatePush", "ResRoomListPush", "ReqChat", "ResChat", "ResChatPush", "ResMatchStatePush", "ReqMove", "ReqFire", "ReqReload", "ReqRespawn", "ResSnapshotPush", "ResSpawnPush", "ResBulletPush", "ResHitPush", "ResDeathPush" }, new[]{ "Payload" }, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Fps.Protocol.Envelope), global::Fps.Protocol.Envelope.Parser, new[]{ "RequestId", "Error", "ReqPing", "ResPing", "ReqRegister", "ResRegister", "ReqLogin", "ResLogin", "ReqLogout", "ResLogout", "ResKickedPush", "ReqRoomList", "ResRoomList", "ReqCreateRoom", "ResCreateRoom", "ReqJoinRoom", "ResJoinRoom", "ReqLeaveRoom", "ResLeaveRoom", "ReqSetLobbyState", "ResSetLobbyState", "ResEnterRoomPush", "ResLeaveRoomPush", "ResLobbyStatePush", "ResRoomListPush", "ReqChat", "ResChat", "ResChatPush", "ResMatchStatePush", "ReqMove", "ReqFire", "ReqReload", "ReqRespawn", "ResSnapshotPush", "ResSpawnPush", "ResBulletPush", "ResHitPush", "ResDeathPush", "ReqRanking", "ResRanking" }, new[]{ "Payload" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Fps.Protocol.ReqPing), global::Fps.Protocol.ReqPing.Parser, new[]{ "ClientTimeMs" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Fps.Protocol.ResPing), global::Fps.Protocol.ResPing.Parser, new[]{ "ClientTimeMs", "ServerTimeMs" }, null, null, null, null)
           }));
@@ -255,6 +257,12 @@ namespace Fps.Protocol {
           break;
         case PayloadOneofCase.ResDeathPush:
           ResDeathPush = other.ResDeathPush.Clone();
+          break;
+        case PayloadOneofCase.ReqRanking:
+          ReqRanking = other.ReqRanking.Clone();
+          break;
+        case PayloadOneofCase.ResRanking:
+          ResRanking = other.ResRanking.Clone();
           break;
       }
 
@@ -750,6 +758,33 @@ namespace Fps.Protocol {
       }
     }
 
+    /// <summary>Field number for the "req_ranking" field.</summary>
+    public const int ReqRankingFieldNumber = 500;
+    /// <summary>
+    /// Ranking 500-599 (ranking.proto, P7)
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Fps.Protocol.ReqRanking ReqRanking {
+      get { return payloadCase_ == PayloadOneofCase.ReqRanking ? (global::Fps.Protocol.ReqRanking) payload_ : null; }
+      set {
+        payload_ = value;
+        payloadCase_ = value == null ? PayloadOneofCase.None : PayloadOneofCase.ReqRanking;
+      }
+    }
+
+    /// <summary>Field number for the "res_ranking" field.</summary>
+    public const int ResRankingFieldNumber = 501;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Fps.Protocol.ResRanking ResRanking {
+      get { return payloadCase_ == PayloadOneofCase.ResRanking ? (global::Fps.Protocol.ResRanking) payload_ : null; }
+      set {
+        payload_ = value;
+        payloadCase_ = value == null ? PayloadOneofCase.None : PayloadOneofCase.ResRanking;
+      }
+    }
+
     private object payload_;
     /// <summary>Enum of possible cases for the "payload" oneof.</summary>
     public enum PayloadOneofCase {
@@ -790,6 +825,8 @@ namespace Fps.Protocol {
       ResBulletPush = 412,
       ResHitPush = 413,
       ResDeathPush = 414,
+      ReqRanking = 500,
+      ResRanking = 501,
     }
     private PayloadOneofCase payloadCase_ = PayloadOneofCase.None;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -858,6 +895,8 @@ namespace Fps.Protocol {
       if (!object.Equals(ResBulletPush, other.ResBulletPush)) return false;
       if (!object.Equals(ResHitPush, other.ResHitPush)) return false;
       if (!object.Equals(ResDeathPush, other.ResDeathPush)) return false;
+      if (!object.Equals(ReqRanking, other.ReqRanking)) return false;
+      if (!object.Equals(ResRanking, other.ResRanking)) return false;
       if (PayloadCase != other.PayloadCase) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
@@ -904,6 +943,8 @@ namespace Fps.Protocol {
       if (payloadCase_ == PayloadOneofCase.ResBulletPush) hash ^= ResBulletPush.GetHashCode();
       if (payloadCase_ == PayloadOneofCase.ResHitPush) hash ^= ResHitPush.GetHashCode();
       if (payloadCase_ == PayloadOneofCase.ResDeathPush) hash ^= ResDeathPush.GetHashCode();
+      if (payloadCase_ == PayloadOneofCase.ReqRanking) hash ^= ReqRanking.GetHashCode();
+      if (payloadCase_ == PayloadOneofCase.ResRanking) hash ^= ResRanking.GetHashCode();
       hash ^= (int) payloadCase_;
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
@@ -1075,6 +1116,14 @@ namespace Fps.Protocol {
         output.WriteRawTag(242, 25);
         output.WriteMessage(ResDeathPush);
       }
+      if (payloadCase_ == PayloadOneofCase.ReqRanking) {
+        output.WriteRawTag(162, 31);
+        output.WriteMessage(ReqRanking);
+      }
+      if (payloadCase_ == PayloadOneofCase.ResRanking) {
+        output.WriteRawTag(170, 31);
+        output.WriteMessage(ResRanking);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -1237,6 +1286,14 @@ namespace Fps.Protocol {
         output.WriteRawTag(242, 25);
         output.WriteMessage(ResDeathPush);
       }
+      if (payloadCase_ == PayloadOneofCase.ReqRanking) {
+        output.WriteRawTag(162, 31);
+        output.WriteMessage(ReqRanking);
+      }
+      if (payloadCase_ == PayloadOneofCase.ResRanking) {
+        output.WriteRawTag(170, 31);
+        output.WriteMessage(ResRanking);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -1360,6 +1417,12 @@ namespace Fps.Protocol {
       }
       if (payloadCase_ == PayloadOneofCase.ResDeathPush) {
         size += 2 + pb::CodedOutputStream.ComputeMessageSize(ResDeathPush);
+      }
+      if (payloadCase_ == PayloadOneofCase.ReqRanking) {
+        size += 2 + pb::CodedOutputStream.ComputeMessageSize(ReqRanking);
+      }
+      if (payloadCase_ == PayloadOneofCase.ResRanking) {
+        size += 2 + pb::CodedOutputStream.ComputeMessageSize(ResRanking);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -1595,6 +1658,18 @@ namespace Fps.Protocol {
             ResDeathPush = new global::Fps.Protocol.ResDeathPush();
           }
           ResDeathPush.MergeFrom(other.ResDeathPush);
+          break;
+        case PayloadOneofCase.ReqRanking:
+          if (ReqRanking == null) {
+            ReqRanking = new global::Fps.Protocol.ReqRanking();
+          }
+          ReqRanking.MergeFrom(other.ReqRanking);
+          break;
+        case PayloadOneofCase.ResRanking:
+          if (ResRanking == null) {
+            ResRanking = new global::Fps.Protocol.ResRanking();
+          }
+          ResRanking.MergeFrom(other.ResRanking);
           break;
       }
 
@@ -1945,6 +2020,24 @@ namespace Fps.Protocol {
             ResDeathPush = subBuilder;
             break;
           }
+          case 4002: {
+            global::Fps.Protocol.ReqRanking subBuilder = new global::Fps.Protocol.ReqRanking();
+            if (payloadCase_ == PayloadOneofCase.ReqRanking) {
+              subBuilder.MergeFrom(ReqRanking);
+            }
+            input.ReadMessage(subBuilder);
+            ReqRanking = subBuilder;
+            break;
+          }
+          case 4010: {
+            global::Fps.Protocol.ResRanking subBuilder = new global::Fps.Protocol.ResRanking();
+            if (payloadCase_ == PayloadOneofCase.ResRanking) {
+              subBuilder.MergeFrom(ResRanking);
+            }
+            input.ReadMessage(subBuilder);
+            ResRanking = subBuilder;
+            break;
+          }
         }
       }
     #endif
@@ -2290,6 +2383,24 @@ namespace Fps.Protocol {
             }
             input.ReadMessage(subBuilder);
             ResDeathPush = subBuilder;
+            break;
+          }
+          case 4002: {
+            global::Fps.Protocol.ReqRanking subBuilder = new global::Fps.Protocol.ReqRanking();
+            if (payloadCase_ == PayloadOneofCase.ReqRanking) {
+              subBuilder.MergeFrom(ReqRanking);
+            }
+            input.ReadMessage(subBuilder);
+            ReqRanking = subBuilder;
+            break;
+          }
+          case 4010: {
+            global::Fps.Protocol.ResRanking subBuilder = new global::Fps.Protocol.ResRanking();
+            if (payloadCase_ == PayloadOneofCase.ResRanking) {
+              subBuilder.MergeFrom(ResRanking);
+            }
+            input.ReadMessage(subBuilder);
+            ResRanking = subBuilder;
             break;
           }
         }

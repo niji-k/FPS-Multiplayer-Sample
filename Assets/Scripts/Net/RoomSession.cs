@@ -74,6 +74,8 @@ namespace Fps.Net
             // MainMenu.unity is not edited for this (A44), so the auth component is added here (A61).
             auth = GetComponent<AuthSession>();
             if (auth == null) auth = gameObject.AddComponent<AuthSession>();
+            // C6: ranking requests, added the same way (after AuthSession, which it reads in Awake).
+            if (GetComponent<RankingSession>() == null) gameObject.AddComponent<RankingSession>();
         }
 
         private void Start()

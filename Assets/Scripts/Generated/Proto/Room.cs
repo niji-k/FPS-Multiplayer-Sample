@@ -117,7 +117,7 @@ namespace Fps.Protocol {
     /// </summary>
     [pbr::OriginalName("ROOM_NOT_IN_ROOM")] RoomNotInRoom = 5,
     /// <summary>
-    /// Empty or too long.
+    /// Empty after sanitizing like chat, or over 32 bytes (D25).
     /// </summary>
     [pbr::OriginalName("ROOM_INVALID_ROOM_NAME")] RoomInvalidRoomName = 6,
     /// <summary>
